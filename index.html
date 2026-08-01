@@ -20,12 +20,21 @@
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
+  body.dark-mode {
+    --paper:#0B0F19; --paper2:#111625; --paper3:#171E30;
+    --ink:#ECF0F6; --ink-soft:#A5B1C5; --ink-faint:#697790;
+    --line:#1E2638; --line-strong:#2D3953;
+    --accent:#F27835; --accent-soft:rgba(242,120,53,0.18);
+    --accent2:#27AE60; --accent2-soft:rgba(39,174,96,0.18);
+    --white:#111625;
+  }
   body{
     background:
       linear-gradient(var(--paper2) 1px,transparent 1px) 0 0/100% 32px,
       linear-gradient(90deg,var(--paper2) 1px,transparent 1px) 0 0/32px 100%,
       var(--paper);
     color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;
+    transition: background 0.25s ease, color 0.25s ease;
   }
   ::selection{background:var(--accent-soft);color:var(--ink);}
   button{font-family:inherit;cursor:pointer;}
@@ -33,14 +42,14 @@
   /* ===== SIDENAV ===== */
   nav.sidenav{
     position:fixed;top:0;left:0;width:var(--navw);height:100vh;
-    background:var(--ink);color:var(--paper);z-index:50;
+    background:#152238;color:#EEF2F7;z-index:50;
     padding:20px 16px;display:flex;flex-direction:column;gap:1px;overflow-y:auto;
   }
   .nav-brand{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px;flex-shrink:0;}
   .nav-brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);}
   .nav-item{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:4px;font-size:12.5px;color:#B9C6DE;cursor:pointer;border-left:2px solid transparent;text-decoration:none;transition:all .15s;}
   .nav-item .n{font-family:var(--mono);font-size:10px;color:#65759A;flex-shrink:0;width:18px;}
-  .nav-item:hover{background:#1E2E4C;color:var(--paper);}
+  .nav-item:hover{background:#1E2E4C;color:#fff;}
   .nav-item.active{background:#1E2E4C;color:#fff;border-left:2px solid var(--accent);}
   .nav-item.active .n{color:var(--accent);}
   .nav-dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:#2A3958;flex-shrink:0;transition:background .3s;}
@@ -73,14 +82,14 @@
   .dash-stat{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:16px 12px;text-align:center;}
   .dash-stat-val{font-family:var(--display);font-weight:700;font-size:28px;}
   .dash-stat-lbl{font-family:var(--mono);font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;margin-top:3px;}
-  .overall-row{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center;background:var(--ink);border-radius:8px;padding:22px 26px;margin-bottom:28px;}
+  .overall-row{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:22px 26px;margin-bottom:28px;}
   .ring-wrap{position:relative;width:100px;height:100px;}
   .ring-wrap svg{transform:rotate(-90deg);}
   .ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-  .ring-pct{font-family:var(--display);font-weight:700;font-size:22px;color:#fff;}
-  .ring-sub{font-family:var(--mono);font-size:8.5px;color:#8494B0;text-transform:uppercase;}
-  .overall-right h3{font-family:var(--display);color:#fff;font-size:16px;margin-bottom:4px;}
-  .overall-right p{color:#8494B0;font-size:12.5px;line-height:1.5;}
+  .ring-pct{font-family:var(--display);font-weight:700;font-size:22px;color:var(--ink);}
+  .ring-sub{font-family:var(--mono);font-size:8.5px;color:var(--ink-soft);text-transform:uppercase;}
+  .overall-right h3{font-family:var(--display);color:var(--ink);font-size:16px;margin-bottom:4px;}
+  .overall-right p{color:var(--ink-soft);font-size:12.5px;line-height:1.5;}
   .overall-note{font-family:var(--mono);font-size:10px;color:var(--accent);margin-top:10px;}
 
   /* Level cards grid */
@@ -127,8 +136,9 @@
 
   /* Topics grid */
   .topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2px 16px;}
-  .topic-item{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--paper2);}
-  .topic-item:last-child{border-bottom:none;}
+  .topic-item-wrap{display:flex;flex-direction:column;padding:6px 0;border-bottom:1px solid var(--paper2);}
+  .topic-item-wrap:last-child{border-bottom:none;}
+  .topic-item{display:flex;align-items:flex-start;gap:8px;}
   /* Custom 3-state checkbox */
   .topic-btn{
     flex-shrink:0;width:20px;height:20px;margin-top:1px;
@@ -148,9 +158,25 @@
   /* State 2 — Done: solid green with checkmark */
   .topic-btn[data-st="2"]{background:var(--accent2);border-color:var(--accent2);color:#fff;}
   /* Topic text states */
-  .topic-text{font-size:12.5px;color:var(--ink);line-height:1.4;transition:color .18s;}
+  .topic-text{font-size:12.5px;color:var(--ink);line-height:1.4;transition:color .18s;flex:1;}
   .topic-text.ts1{color:var(--accent);font-weight:500;}
   .topic-text.ts2{color:var(--ink-faint);text-decoration:line-through;font-weight:400;}
+
+  /* Expandable topic notes drawer */
+  .topic-notes-wrap { margin-top: 6px; }
+  .topic-notes-area {
+    width: 100%; min-height: 48px; font-family: var(--sans); font-size: 12px;
+    color: var(--ink); background: var(--paper); border: 1px solid var(--line);
+    border-radius: 4px; padding: 6px 10px; resize: vertical; transition: all .2s ease;
+  }
+  .topic-notes-area:focus { outline: 1px solid var(--accent2); background: var(--white); }
+
+  .notes-tog, .pin-btn {
+    background: none; border: none; cursor: pointer; font-size: 13px; padding: 2px;
+    opacity: 0.4; transition: opacity .15s ease, transform .15s ease;
+  }
+  .notes-tog:hover, .pin-btn:hover { opacity: 1; transform: scale(1.15); }
+  .notes-tog.nt-on, .pin-btn.pin-on { opacity: 1; }
 
   /* Tools list */
   .tool-ms{border-bottom:1px solid var(--paper2);padding:10px 0;}
@@ -237,7 +263,7 @@
 
 <!-- ===== SIDENAV ===== -->
 <nav class="sidenav" id="sidenav">
-  <div class="nav-brand"><span class="dot"></span>AI TRACKER</div>
+  <div class="nav-brand"><span class="dot"></span>AI TRACKER <button onclick="toggleDarkMode()" style="margin-left:auto; background:none; border:none; color:inherit; font-size:14px; cursor:pointer;" id="themeBtn">🌙</button></div>
   <a class="nav-item active" data-page="home" onclick="showPage('home')"><span class="n">◎</span>Dashboard</a>
   <div class="nav-divider"></div>
   <a class="nav-item" data-page="l1" onclick="showPage('l1')"><span class="n">01</span>Software Eng<span class="nav-dot" id="nd-l1"></span></a>
@@ -294,6 +320,14 @@
           <p id="overallNote">Complete topics across all 15 levels to track your AI engineer readiness. Start from Level 01 and work through sequentially.</p>
           <div class="overall-note" id="overallLevelNote">Begin with Level 01 — Software Engineering foundations are mandatory.</div>
         </div>
+      </div>
+
+      <!-- Today's Focus Widget -->
+      <div class="focus-card" id="focusCard" style="display:none; background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; margin-bottom:28px;">
+        <h3 style="font-family:var(--display); font-size:16px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+          <span>🎯</span> Today's Focus <span style="font-size:11px; font-weight:normal; color:var(--ink-soft);">(Choose up to 3 topics from individual levels to focus on)</span>
+        </h3>
+        <div id="focusList" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
       <div class="levels-grid" id="levelsGrid"></div>
@@ -802,14 +836,18 @@ const LEVELS = [
   }
 ];
 
-// ================================================================
 // STATE
 // ================================================================
 const SK = 'ai-tracker-v2';
-let S = { topics:{}, tools:{}, dsa:{}, resources:{} };
+let S = { topics:{}, tools:{}, dsa:{}, resources:{}, topicNotes:{}, focusList:[], darkMode:false };
 
 function loadState() {
-  try { const r=localStorage.getItem(SK); if(r) S=Object.assign({topics:{},tools:{},dsa:{},resources:{}},JSON.parse(r)); } catch(e){}
+  try {
+    const r=localStorage.getItem(SK);
+    if(r) {
+      S=Object.assign({topics:{},tools:{},dsa:{},resources:{},topicNotes:{},focusList:[],darkMode:false},JSON.parse(r));
+    }
+  } catch(e){}
 }
 function saveState() { localStorage.setItem(SK,JSON.stringify(S)); }
 
@@ -830,6 +868,126 @@ function showPage(id) {
 // ================================================================
 const TI = ['', '–', '✓']; // custom CSS handles visual; these are inner text chars
 const CL = ['Not Started','Learning','Confident'];
+
+function toggleDarkMode() {
+  S.darkMode = !S.darkMode;
+  saveState();
+  applyDarkMode();
+}
+
+function applyDarkMode() {
+  const isDark = !!S.darkMode;
+  document.body.classList.toggle('dark-mode', isDark);
+  const themeBtn = document.getElementById('themeBtn');
+  if (themeBtn) themeBtn.textContent = isDark ? '☀️' : '🌙';
+}
+
+function togglePin(btn) {
+  const wrap = btn.closest('[data-tid]');
+  const id = wrap.dataset.tid;
+  if (!S.focusList) S.focusList = [];
+  const idx = S.focusList.indexOf(id);
+  if (idx > -1) {
+    S.focusList.splice(idx, 1);
+    btn.classList.remove('pin-on');
+  } else {
+    if (S.focusList.length >= 3) {
+      alert("Focus list limit reached! Choose up to 3 topics at once to keep your daily focus realistic.");
+      return;
+    }
+    S.focusList.push(id);
+    btn.classList.add('pin-on');
+  }
+  saveState();
+  renderFocusWidget();
+  // Update icons if rendered elsewhere
+  document.querySelectorAll(`[data-tid="${id}"] .pin-btn`).forEach(b => {
+    b.classList.toggle('pin-on', S.focusList.includes(id));
+  });
+}
+
+function unpinTopic(id) {
+  if (!S.focusList) return;
+  const idx = S.focusList.indexOf(id);
+  if (idx > -1) {
+    S.focusList.splice(idx, 1);
+    saveState();
+    renderFocusWidget();
+    document.querySelectorAll(`[data-tid="${id}"] .pin-btn`).forEach(b => {
+      b.classList.remove('pin-on');
+    });
+  }
+}
+
+function cycleFocusTopic(btn) {
+  const id = btn.dataset.id;
+  cycleTopic(btn);
+  renderFocusWidget();
+  // Sync back to level page button
+  document.querySelectorAll(`.page [data-id="${id}"].topic-btn`).forEach(b => {
+    const st = S.topics[id] || 0;
+    b.textContent = TI[st];
+    b.dataset.st = st;
+    const tx = b.nextElementSibling;
+    if (tx) tx.className = 'topic-text' + (st === 1 ? ' ts1' : st === 2 ? ' ts2' : '');
+  });
+}
+
+function findTopicById(id) {
+  for (const level of LEVELS) {
+    for (const sec of level.sections) {
+      if (sec.type === 'topics') {
+        const found = sec.items.find(item => item.id === id);
+        if (found) return { topic: found, level: level };
+      }
+    }
+  }
+  return null;
+}
+
+function renderFocusWidget() {
+  const card = document.getElementById('focusCard');
+  const list = document.getElementById('focusList');
+  if (!card || !list) return;
+  if (!S.focusList || S.focusList.length === 0) {
+    card.style.display = 'none';
+    return;
+  }
+  card.style.display = 'block';
+  list.innerHTML = S.focusList.map(id => {
+    const info = findTopicById(id);
+    if (!info) return '';
+    const st = S.topics[id] || 0;
+    const tc = st === 1 ? ' ts1' : st === 2 ? ' ts2' : '';
+    const tipIdx = (st + 1) % 3;
+    const tips = ['Click to mark In Progress', 'Click to mark Done', 'Click to reset'];
+    return `<div class="focus-item" style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 12px; background:var(--paper); border-radius:6px; border-left:4px solid ${info.level.color}">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="topic-btn" data-id="${id}" data-st="${st}" onclick="cycleFocusTopic(this)" title="${tips[tipIdx]}">${TI[st]}</button>
+        <span class="topic-text${tc}" style="font-size:13px; font-weight:500;">
+          <span style="font-size:10px; font-family:var(--mono); text-transform:uppercase; color:var(--ink-soft); margin-right:6px;">Lvl ${info.level.num}</span>
+          ${info.topic.t}
+        </span>
+      </div>
+      <button onclick="unpinTopic('${id}')" style="background:none; border:none; cursor:pointer; opacity:0.5; font-size:12px; color:var(--ink);" title="Unpin">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function toggleTopicNotes(btn) {
+  const wrap = btn.closest('[data-tid]');
+  const nw = wrap.querySelector('.topic-notes-wrap');
+  const on = nw.style.display === 'block';
+  nw.style.display = on ? 'none' : 'block';
+  btn.classList.toggle('nt-on', !on);
+  btn.textContent = on ? '📝' : '✏️';
+}
+
+function saveTopicNote(id, area) {
+  if (!S.topicNotes) S.topicNotes = {};
+  S.topicNotes[id] = area.value;
+  saveState();
+}
 
 const TITLES=['Click to mark In Progress','Click to mark Done','Click to reset'];
 function cycleTopic(btn) {
@@ -1001,9 +1159,21 @@ function renderSectionBody(sec) {
       const tc=st===1?' ts1':st===2?' ts2':'';
       const tipIdx=(st+1)%3; // what the NEXT click will do
       const tips=['Click to mark In Progress','Click to mark Done','Click to reset'];
-      return `<div class="topic-item">
-        <button class="topic-btn" data-id="${id}" data-st="${st}" onclick="cycleTopic(this)" title="${tips[tipIdx]}">${TI[st]}</button>
-        <span class="topic-text${tc}">${t}</span>
+      const notes=(S.topicNotes && S.topicNotes[id]) || '';
+      const hn=!!notes;
+      const isPinned=S.focusList && S.focusList.includes(id);
+      return `<div class="topic-item-wrap" data-tid="${id}">
+        <div class="topic-item">
+          <button class="topic-btn" data-id="${id}" data-st="${st}" onclick="cycleTopic(this)" title="${tips[tipIdx]}">${TI[st]}</button>
+          <span class="topic-text${tc}">${t}</span>
+          <div class="topic-actions" style="margin-left:auto; display:flex; gap:6px; flex-shrink:0; align-items:center;">
+            <button class="notes-tog${hn?' nt-on':''}" onclick="toggleTopicNotes(this)" title="Topic Notes">${hn?'✏️':'📝'}</button>
+            <button class="pin-btn${isPinned?' pin-on':''}" onclick="togglePin(this)" title="Pin to Today's Focus">${isPinned?'📌':'📍'}</button>
+          </div>
+        </div>
+        <div class="topic-notes-wrap" style="display:${hn?'block':'none'}; margin-top:4px;">
+          <textarea class="topic-notes-area" placeholder="Links, commands, reminders..." oninput="saveTopicNote('${id}', this)">${(notes).replace(/</g,'&lt;')}</textarea>
+        </div>
       </div>`;
     }).join('');
     return `<div class="topics-grid">${items}</div>`;
@@ -1134,8 +1304,10 @@ function renderHome() {
 // ================================================================
 function init() {
   loadState();
+  applyDarkMode();
   renderHome();
   LEVELS.forEach(l=>renderLevelPage(l));
+  renderFocusWidget();
   updateAll();
 }
 
