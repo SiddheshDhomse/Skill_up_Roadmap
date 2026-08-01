@@ -63,7 +63,34 @@
 
   /* ===== LAYOUT ===== */
   .site{margin-left:var(--navw);}
-  .wrap{max-width:940px;margin:0 auto;padding:0 32px;}
+  .wrap{max-width:1300px;margin:0 auto;padding:0 40px;}
+  /* ===== LEETCODE PAGE ===== */
+  .lc-stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+  .lc-stat-pill{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-align:center;}
+  .lc-stat-pill .sp-val{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;}
+  .lc-stat-pill .sp-lbl{font-family:var(--mono);font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;margin-top:4px;}
+  .lc-profile-card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin-bottom:16px;}
+  .lc-actions-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;}
+  .lc-action-btn{font-family:var(--mono);font-size:11px;padding:8px 16px;border-radius:5px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+  .lc-action-btn:hover{background:var(--paper2);border-color:var(--ink-soft);}
+  .lc-action-btn.btn-primary{background:var(--accent2);color:#fff;border-color:var(--accent2);}
+  .lc-action-btn.btn-primary:hover{opacity:.88;}
+  .lc-action-btn.btn-danger{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}
+  .lc-section-label{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line);}
+  .lc-patterns-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:32px;}
+  .lc-question-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--paper2);}
+  .lc-question-row:last-child{border-bottom:none;}
+  .lc-question-check{cursor:pointer;width:14px;height:14px;flex-shrink:0;accent-color:var(--accent2);}
+  .lc-question-name{font-size:13px;color:var(--ink);font-weight:500;text-decoration:none;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s;}
+  .lc-question-name:hover{color:var(--accent);}
+  .lc-question-name.done{color:var(--ink-faint);text-decoration:line-through;}
+  .lc-diff-badge{font-size:9.5px;font-family:var(--mono);font-weight:700;padding:2px 7px;border-radius:3px;flex-shrink:0;}
+  .lc-open-link{font-size:11px;color:var(--accent);flex-shrink:0;text-decoration:none;opacity:.6;transition:opacity .2s;}
+  .lc-open-link:hover{opacity:1;}
+  .lc-del-btn{background:none;border:none;cursor:pointer;font-size:12px;color:var(--ink-faint);padding:1px 4px;opacity:.35;transition:opacity .2s;flex-shrink:0;}
+  .lc-del-btn:hover{opacity:1;color:var(--accent);}
+  @media(max-width:1000px){.lc-patterns-grid{grid-template-columns:1fr;}.lc-stats-strip{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:640px){.lc-stats-strip{grid-template-columns:1fr;}.wrap{padding:0 16px;}}
 
   /* ===== PAGES ===== */
   .page{display:none;}
@@ -265,6 +292,7 @@
 <nav class="sidenav" id="sidenav">
   <div class="nav-brand"><span class="dot"></span>AI TRACKER <button onclick="toggleDarkMode()" style="margin-left:auto; background:none; border:none; color:inherit; font-size:14px; cursor:pointer;" id="themeBtn">🌙</button></div>
   <a class="nav-item active" data-page="home" onclick="showPage('home')"><span class="n">◎</span>Dashboard</a>
+  <a class="nav-item" data-page="leetcode" onclick="showPage('leetcode')"><span class="n">⚡</span>LeetCode &amp; DSA</a>
   <div class="nav-divider"></div>
   <a class="nav-item" data-page="l1" onclick="showPage('l1')"><span class="n">01</span>Software Eng<span class="nav-dot" id="nd-l1"></span></a>
   <a class="nav-item" data-page="l2" onclick="showPage('l2')"><span class="n">02</span>AI Fundamentals<span class="nav-dot" id="nd-l2"></span></a>
@@ -337,6 +365,7 @@
   </div>
 
   <!-- LEVEL PAGES (filled by JS) -->
+  <div class="page" id="pg-leetcode"></div>
   <div class="page" id="pg-l1"></div>
   <div class="page" id="pg-l2"></div>
   <div class="page" id="pg-l3"></div>
@@ -839,13 +868,13 @@ const LEVELS = [
 // STATE
 // ================================================================
 const SK = 'ai-tracker-v2';
-let S = { topics:{}, tools:{}, dsa:{}, resources:{}, topicNotes:{}, focusList:[], darkMode:false };
+let S = { topics:{}, tools:{}, dsa:{}, resources:{}, topicNotes:{}, focusList:[], darkMode:false, leetcodeUsername:'', leetcodeData:null, leetcodeQuestions:{}, customProblems:[] };
 
 function loadState() {
   try {
     const r=localStorage.getItem(SK);
     if(r) {
-      S=Object.assign({topics:{},tools:{},dsa:{},resources:{},topicNotes:{},focusList:[],darkMode:false},JSON.parse(r));
+      S=Object.assign({topics:{},tools:{},dsa:{},resources:{},topicNotes:{},focusList:[],darkMode:false,leetcodeUsername:'',leetcodeData:null,leetcodeQuestions:{},customProblems:[]},JSON.parse(r));
     }
   } catch(e){}
 }
@@ -861,6 +890,9 @@ function showPage(id) {
   const ni=document.querySelector(`.nav-item[data-page="${id}"]`);
   if(ni) ni.classList.add('active');
   window.scrollTo(0,0);
+  if (id === 'leetcode') {
+    renderLeetCodePage();
+  }
 }
 
 // ================================================================
@@ -973,6 +1005,702 @@ function renderFocusWidget() {
     </div>`;
   }).join('');
 }
+
+function saveAndSyncLeetCode() {
+  const input = document.getElementById('lcUsernameInput');
+  if (!input) return;
+  const username = input.value.trim();
+  if (!username) {
+    alert("Please enter a valid LeetCode username.");
+    return;
+  }
+  S.leetcodeUsername = username;
+  saveState();
+  syncLeetCode();
+}
+
+async function syncLeetCode() {
+  const username = S.leetcodeUsername;
+  if (!username) return;
+  
+  try {
+    const response = await fetch(`https://alfa-leetcode-api.onrender.com/profiles/${username}`);
+    if (!response.ok) throw new Error("API failed");
+    const data = await response.json();
+    if (data.ranking !== undefined || data.totalSolved !== undefined) {
+      S.leetcodeData = {
+        ranking: data.ranking || 'N/A',
+        totalSolved: data.totalSolved || 0,
+        easySolved: data.easySolved || 0,
+        mediumSolved: data.mediumSolved || 0,
+        hardSolved: data.hardSolved || 0
+      };
+      saveState();
+      renderLevelPage(LEVELS[0]); 
+      updateAll();
+      alert("LeetCode stats synced successfully!");
+    } else {
+      alert("Could not find LeetCode profile. Make sure the username is correct.");
+    }
+  } catch (e) {
+    try {
+      const response2 = await fetch(`https://leetcode-api-faisalshohag.vercel.app/${username}`);
+      if (!response2.ok) throw new Error("Fallback failed");
+      const data2 = await response2.json();
+      if (data2.totalSolved !== undefined) {
+        S.leetcodeData = {
+          ranking: data2.ranking || 'N/A',
+          totalSolved: data2.totalSolved || 0,
+          easySolved: data2.easySolved || 0,
+          mediumSolved: data2.mediumSolved || 0,
+          hardSolved: data2.hardSolved || 0
+        };
+        saveState();
+        renderLevelPage(LEVELS[0]);
+        updateAll();
+        alert("LeetCode stats synced successfully via fallback API!");
+      } else {
+        throw new Error("Invalid structure");
+      }
+    } catch (err) {
+      alert("Failed to connect to LeetCode API wrappers. Please try again later.");
+    }
+  }
+}
+
+function unconnectLeetCode() {
+  if (confirm("Are you sure you want to disconnect LeetCode? Your overall DSA stats will fall back to manually tracked values.")) {
+    S.leetcodeUsername = '';
+    S.leetcodeData = null;
+    saveState();
+    renderLevelPage(LEVELS[0]);
+    updateAll();
+  }
+}
+
+const LEETCODE_QUESTIONS_DATA = [
+  {
+    id: "dsa-arrays",
+    pattern: "Arrays & Strings",
+    questions: [
+      { id: "q1", name: "Two Sum", difficulty: "Easy", url: "https://leetcode.com/problems/two-sum/" },
+      { id: "q2", name: "Valid Anagram", difficulty: "Easy", url: "https://leetcode.com/problems/valid-anagram/" },
+      { id: "q3", name: "Group Anagrams", difficulty: "Medium", url: "https://leetcode.com/problems/group-anagrams/" },
+      { id: "q4", name: "Product of Array Except Self", difficulty: "Medium", url: "https://leetcode.com/problems/product-of-array-except-self/" },
+      { id: "q5", name: "Top K Frequent Elements", difficulty: "Medium", url: "https://leetcode.com/problems/top-k-frequent-elements/" }
+    ]
+  },
+  {
+    id: "dsa-hashmaps",
+    pattern: "Hashmaps & Sets",
+    questions: [
+      { id: "q6", name: "Contains Duplicate", difficulty: "Easy", url: "https://leetcode.com/problems/contains-duplicate/" },
+      { id: "q7", name: "Longest Consecutive Sequence", difficulty: "Medium", url: "https://leetcode.com/problems/longest-consecutive-sequence/" }
+    ]
+  },
+  {
+    id: "dsa-trees",
+    pattern: "Trees & BST",
+    questions: [
+      { id: "q12", name: "Invert Binary Tree", difficulty: "Easy", url: "https://leetcode.com/problems/invert-binary-tree/" },
+      { id: "q13", name: "Maximum Depth of Binary Tree", difficulty: "Easy", url: "https://leetcode.com/problems/maximum-depth-of-binary-tree/" },
+      { id: "q14", name: "Same Tree", difficulty: "Easy", url: "https://leetcode.com/problems/same-tree/" },
+      { id: "q15", name: "Binary Tree Level Order Traversal", difficulty: "Medium", url: "https://leetcode.com/problems/binary-tree-level-order-traversal/" },
+      { id: "q16", name: "Validate Binary Search Tree", difficulty: "Medium", url: "https://leetcode.com/problems/validate-binary-search-tree/" }
+    ]
+  },
+  {
+    id: "dsa-graphs",
+    pattern: "Graphs & BFS/DFS",
+    questions: [
+      { id: "q17", name: "Number of Islands", difficulty: "Medium", url: "https://leetcode.com/problems/number-of-islands/" },
+      { id: "q18", name: "Clone Graph", difficulty: "Medium", url: "https://leetcode.com/problems/clone-graph/" },
+      { id: "q19", name: "Course Schedule", difficulty: "Medium", url: "https://leetcode.com/problems/course-schedule/" },
+      { id: "q20", name: "Pacific Atlantic Water Flow", difficulty: "Medium", url: "https://leetcode.com/problems/pacific-atlantic-water-flow/" }
+    ]
+  },
+  {
+    id: "dsa-heaps",
+    pattern: "Heaps & Priority Queues",
+    questions: [
+      { id: "q25", name: "Kth Largest Element in a Stream", difficulty: "Easy", url: "https://leetcode.com/problems/kth-largest-element-in-a-stream/" },
+      { id: "q26", name: "Last Stone Weight", difficulty: "Easy", url: "https://leetcode.com/problems/last-stone-weight/" },
+      { id: "q27", name: "K Closest Points to Origin", difficulty: "Medium", url: "https://leetcode.com/problems/k-closest-points-to-origin/" }
+    ]
+  },
+  {
+    id: "dsa-dp",
+    pattern: "Dynamic Programming",
+    questions: [
+      { id: "q21", name: "Climbing Stairs", difficulty: "Easy", url: "https://leetcode.com/problems/climbing-stairs/" },
+      { id: "q22", name: "House Robber", difficulty: "Medium", url: "https://leetcode.com/problems/house-robber/" },
+      { id: "q23", name: "Longest Increasing Subsequence", difficulty: "Medium", url: "https://leetcode.com/problems/longest-increasing-subsequence/" },
+      { id: "q24", name: "Coin Change", difficulty: "Medium", url: "https://leetcode.com/problems/coin-change/" }
+    ]
+  },
+  {
+    id: "dsa-sliding",
+    pattern: "Sliding Window",
+    questions: [
+      { id: "q9", name: "Best Time to Buy and Sell Stock", difficulty: "Easy", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" },
+      { id: "q10", name: "Longest Substring Without Repeating Characters", difficulty: "Medium", url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/" },
+      { id: "q11", name: "Longest Repeating Character Replacement", difficulty: "Medium", url: "https://leetcode.com/problems/longest-repeating-character-replacement/" }
+    ]
+  },
+  {
+    id: "dsa-binary",
+    pattern: "Binary Search",
+    questions: [
+      { id: "q28", name: "Binary Search", difficulty: "Easy", url: "https://leetcode.com/problems/binary-search/" },
+      { id: "q29", name: "Search a 2D Matrix", difficulty: "Medium", url: "https://leetcode.com/problems/search-a-2d-matrix/" },
+      { id: "q30", name: "Find Minimum in Rotated Sorted Array", difficulty: "Medium", url: "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/" }
+    ]
+  },
+  {
+    id: "dsa-tries",
+    pattern: "Tries",
+    questions: [
+      { id: "q31", name: "Implement Trie (Prefix Tree)", difficulty: "Medium", url: "https://leetcode.com/problems/implement-trie-prefix-tree/" },
+      { id: "q32", name: "Design Add and Search Words Data Structure", difficulty: "Medium", url: "https://leetcode.com/problems/design-add-and-search-words-data-structure/" }
+    ]
+  }
+];
+
+function getSolvedCountForPattern(patternId) {
+  let count = 0;
+  if (S.leetcodeQuestions) {
+    count = Object.keys(S.leetcodeQuestions).filter(key => key.startsWith(patternId + '-') && S.leetcodeQuestions[key] === true).length;
+  }
+  return Math.max(count, S.dsa[patternId] || 0);
+}
+
+// ================================================================
+// CSV / EXCEL IMPORT
+// ================================================================
+function triggerFileImport() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.csv,.xlsx,.xls';
+  input.onchange = handleFileImport;
+  input.click();
+}
+
+async function handleFileImport(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (ext === 'csv') {
+    const text = await file.text();
+    importFromCSV(text);
+  } else if (ext === 'xlsx' || ext === 'xls') {
+    const loadXLSX = (cb) => {
+      if (typeof XLSX !== 'undefined') { cb(); return; }
+      const s = document.createElement('script');
+      s.src = 'https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js';
+      s.onload = cb;
+      s.onerror = () => alert('Could not load Excel parser. Please save your file as CSV (.csv) and try again.');
+      document.head.appendChild(s);
+    };
+    loadXLSX(async () => {
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf);
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+      const text = rows.map(r => r.map(c => '"' + String(c || '').replace(/"/g, '""') + '"').join(',')).join('\n');
+      importFromCSV(text);
+    });
+  } else {
+    alert('Unsupported file type. Please use .csv or .xlsx');
+  }
+}
+
+function importFromCSV(text) {
+  const lines = text.trim().split(/\r?\n/);
+  if (lines.length < 2) { alert('No data found. File needs a header row + at least one data row.'); return; }
+  const first = lines[0].replace(/"/g, '').toLowerCase();
+  const hasHeader = first.includes('name') || first.includes('problem') || first.includes('link') || first.includes('url');
+  const dataLines = hasHeader ? lines.slice(1) : lines;
+  const parseCSVLine = (line) => {
+    const cols = []; let cur = ''; let inQ = false;
+    for (const ch of line) {
+      if (ch === '"') { inQ = !inQ; }
+      else if (ch === ',' && !inQ) { cols.push(cur.trim()); cur = ''; }
+      else { cur += ch; }
+    }
+    cols.push(cur.trim());
+    return cols.map(c => c.replace(/^"|"$/g,'').trim());
+  };
+  if (!S.customProblems) S.customProblems = [];
+  let added = 0, skipped = 0;
+  dataLines.forEach(line => {
+    if (!line.trim()) return;
+    const cols = parseCSVLine(line);
+    const name = cols[0]; const url = cols[1];
+    if (!name || !url || (!url.startsWith('http') && !url.startsWith('/'))) { skipped++; return; }
+    if (S.customProblems.some(p => p.url === url)) { skipped++; return; }
+    const difficulty = cols[2] || 'Medium';
+    const pattern = cols[3] || 'Custom';
+    const id = 'custom-' + Date.now() + '-' + Math.random().toString(36).substr(2,5);
+    S.customProblems.push({ id, name, url, difficulty, pattern });
+    added++;
+  });
+  saveState();
+  renderLeetCodePage();
+  alert('\u2705 Imported ' + added + ' problem(s). ' + skipped + ' skipped (duplicates or invalid rows).');
+}
+
+function downloadCSVTemplate() {
+  const csv = [
+    'Problem Name,Link,Difficulty,Pattern',
+    'Two Sum,https://leetcode.com/problems/two-sum/,Easy,Arrays & Strings',
+    'Merge Intervals,https://leetcode.com/problems/merge-intervals/,Medium,Intervals',
+    'Word Break,https://leetcode.com/problems/word-break/,Medium,Dynamic Programming',
+    'Lowest Common Ancestor,https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/,Easy,Trees & BST',
+  ].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
+  a.download = 'leetcode_problems_template.csv';
+  a.click();
+}
+
+function deleteCustomProblem(id) {
+  S.customProblems = (S.customProblems || []).filter(p => p.id !== id);
+  delete S.leetcodeQuestions[id];
+  saveState();
+  renderLeetCodePage();
+}
+
+function clearCustomProblems() {
+  const count = (S.customProblems || []).length;
+  if (!confirm('Remove all ' + count + ' imported problems? This cannot be undone.')) return;
+  (S.customProblems || []).forEach(p => delete S.leetcodeQuestions[p.id]);
+  S.customProblems = [];
+  saveState();
+  renderLeetCodePage();
+}
+
+// Update the pattern card's progress bar, %, and count text in-place
+function updateLCCardProgress(chk) {
+  // Update the question row's strikethrough style
+  const row = chk.closest('.lc-question-row');
+  if (row) {
+    const nameEl = row.querySelector('.lc-question-name');
+    if (nameEl) nameEl.classList.toggle('done', chk.checked);
+  }
+
+  // Update the card's progress bar and labels
+  const card = chk.closest('.sec-card');
+  if (!card) return;
+  const allChecks = card.querySelectorAll('.lc-question-check');
+  const doneQ = Array.from(allChecks).filter(c => c.checked).length;
+  const totalQ = allChecks.length;
+  const pct = totalQ ? Math.round((doneQ / totalQ) * 100) : 0;
+
+  const desc = card.querySelector('.sc-desc');
+  if (desc) desc.textContent = doneQ + ' / ' + totalQ + ' solved';
+
+  const fill = card.querySelector('.prog-fill');
+  if (fill) {
+    fill.style.width = pct + '%';
+    fill.style.background = pct === 100 ? 'var(--accent2)' : 'var(--accent)';
+  }
+
+  // The % label is in sc-head → second child → first child
+  const head = card.querySelector('.sc-head');
+  if (head && head.children[1] && head.children[1].children[0]) {
+    const pctLabel = head.children[1].children[0];
+    pctLabel.textContent = pct + '%';
+    pctLabel.style.color = pct === 100 ? 'var(--accent2)' : 'var(--ink-faint)';
+  }
+
+  // Update the top "Solved (Here)" stat pill
+  const statVal = document.querySelector('.lc-stat-pill .sp-val');
+  if (statVal) {
+    const totalChecked = document.querySelectorAll('#pg-leetcode .lc-question-check:checked').length;
+    statVal.textContent = totalChecked;
+  }
+}
+
+function toggleCustomQuestion(id, chk) {
+  if (!S.leetcodeQuestions) S.leetcodeQuestions = {};
+  S.leetcodeQuestions[id] = chk.checked;
+  saveState();
+  updateLCCardProgress(chk);
+  updateAll();
+}
+
+function toggleLeetCodeQuestion(groupId, questionId, chk) {
+  if (!S.leetcodeQuestions) S.leetcodeQuestions = {};
+  const qKey = groupId + '-' + questionId;
+  S.leetcodeQuestions[qKey] = chk.checked;
+  saveState();
+  updateLCCardProgress(chk);
+  updateAll();
+}
+
+// ================================================================
+// LEETCODE SUBMISSION SYNC
+// ================================================================
+function showToast(msg, type) {
+  let t = document.getElementById('lcToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'lcToast';
+    t.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:9999;font-family:var(--mono);font-size:12px;padding:10px 20px;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.2);transition:opacity .4s;max-width:480px;text-align:center;white-space:pre-line;';
+    document.body.appendChild(t);
+  }
+  const colors = { ok:'#27AE60', err:'#C0392B', warn:'#E67E22', info:'#2980B9' };
+  t.style.background = colors[type] || colors.info;
+  t.style.color = '#fff';
+  t.style.opacity = '1';
+  t.textContent = msg;
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => { t.style.opacity = '0'; }, 5000);
+}
+
+async function syncSolvedFromLeetCode() {
+  if (!S.leetcodeUsername) { showToast('⚠️ Connect your LeetCode account first.', 'warn'); return; }
+  const btn = document.getElementById('syncSolvedBtn');
+  if (btn) { btn.textContent = '⏳ Syncing...'; btn.disabled = true; }
+
+  // Helper: apply matched slugs to questions
+  function applySlugMatches(solvedSlugs) {
+    let autoChecked = 0;
+    LEETCODE_QUESTIONS_DATA.forEach(group => {
+      group.questions.forEach(q => {
+        const slug = q.url.replace(/\/$/, '').split('/').pop();
+        if (slug && solvedSlugs.has(slug)) {
+          const qKey = group.id + '-' + q.id;
+          if (!S.leetcodeQuestions[qKey]) { S.leetcodeQuestions[qKey] = true; autoChecked++; }
+        }
+      });
+    });
+    (S.customProblems || []).forEach(cp => {
+      const slug = cp.url.replace(/\/$/, '').split('/').pop();
+      if (slug && solvedSlugs.has(slug)) {
+        if (!S.leetcodeQuestions[cp.id]) { S.leetcodeQuestions[cp.id] = true; autoChecked++; }
+      }
+    });
+    return autoChecked;
+  }
+
+  // Cache-bust every request with a timestamp so browser never serves a cached 429
+  const ts = Date.now();
+  const fetchOpts = { cache: 'no-store' };
+
+  try {
+    // Primary endpoint
+    const url = `https://alfa-leetcode-api.onrender.com/recentAcSubmissions?username=${S.leetcodeUsername}&limit=100&_=${ts}`;
+    const resp = await fetch(url, fetchOpts);
+
+    if (resp.status === 429) {
+      // Rate limited — try fallback endpoint
+      showToast('⚠️ Primary API rate-limited. Trying fallback…', 'warn');
+      await new Promise(r => setTimeout(r, 1500)); // brief pause
+
+      const url2 = `https://alfa-leetcode-api.onrender.com/${S.leetcodeUsername}/recentAcSubmissions?_=${ts}`;
+      const resp2 = await fetch(url2, fetchOpts);
+
+      if (resp2.status === 429) {
+        if (btn) { btn.textContent = '🔄 Sync Solved Status'; btn.disabled = false; }
+        showToast(
+          '⏱ Rate limited by LeetCode API.\n\nThis free API allows only a few requests per minute.\nPlease wait 2–3 minutes and try again.',
+          'warn'
+        );
+        return;
+      }
+      if (!resp2.ok) throw new Error('Fallback API error ' + resp2.status);
+      const data2 = await resp2.json();
+      const submissions2 = data2.recentAcSubmissionList || data2.data || [];
+      const slugs2 = new Set(submissions2.map(s => s.titleSlug));
+      const checked2 = applySlugMatches(slugs2);
+      saveState(); renderLeetCodePage(); updateAll();
+      showToast(`✅ Synced via fallback! Auto-checked ${checked2} new problem(s) from ${submissions2.length} submissions.`, 'ok');
+      return;
+    }
+
+    if (!resp.ok) throw new Error('API error ' + resp.status);
+    const data = await resp.json();
+    const submissions = data.recentAcSubmissionList || data.data || [];
+    const solvedSlugs = new Set(submissions.map(s => s.titleSlug));
+    const autoChecked = applySlugMatches(solvedSlugs);
+    saveState(); renderLeetCodePage(); updateAll();
+    showToast(`✅ Sync complete! Auto-checked ${autoChecked} new problem(s) from your last ${submissions.length} accepted submissions.`, 'ok');
+
+  } catch(err) {
+    showToast('❌ Could not reach the LeetCode API.\n\nCheck your internet connection or try again in a few minutes.', 'err');
+  } finally {
+    if (btn) { btn.textContent = '🔄 Sync Solved Status'; btn.disabled = false; }
+  }
+}
+
+// ================================================================
+// RENDER LEETCODE PAGE
+// ================================================================
+function renderLeetCodePage() {
+  const el = document.getElementById('pg-leetcode');
+  if (!el) return;
+
+  const lcUser = S.leetcodeUsername || '';
+  const lcData = S.leetcodeData || null;
+  const customProbs = S.customProblems || [];
+
+  // — Stats
+  let totalCurated = 0, doneCurated = 0;
+  LEETCODE_QUESTIONS_DATA.forEach(g => {
+    totalCurated += g.questions.length;
+    g.questions.forEach(q => { if (S.leetcodeQuestions && S.leetcodeQuestions[g.id + '-' + q.id]) doneCurated++; });
+  });
+  const doneCustom = customProbs.filter(p => S.leetcodeQuestions && S.leetcodeQuestions[p.id]).length;
+  const totalSolvedHere = doneCurated + doneCustom;
+
+  const statsHTML = `<div class="lc-stats-strip">
+    <div class="lc-stat-pill"><div class="sp-val" style="color:var(--accent2)">${totalSolvedHere}</div><div class="sp-lbl">Solved (Here)</div></div>
+    <div class="lc-stat-pill"><div class="sp-val" style="color:#27AE60">${lcData ? lcData.easySolved : '—'}</div><div class="sp-lbl">Easy (LeetCode)</div></div>
+    <div class="lc-stat-pill"><div class="sp-val" style="color:#E67E22">${lcData ? lcData.mediumSolved : '—'}</div><div class="sp-lbl">Medium (LeetCode)</div></div>
+    <div class="lc-stat-pill"><div class="sp-val" style="color:#C0392B">${lcData ? lcData.hardSolved : '—'}</div><div class="sp-lbl">Hard (LeetCode)</div></div>
+  </div>`;
+
+  // — Profile
+  let profileHTML = '';
+  if (lcData) {
+    profileHTML = `<div class="lc-profile-card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:180px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+          <span style="font-size:16px;">⚡</span>
+          <span style="font-family:var(--display);font-weight:700;font-size:17px;">${lcUser}</span>
+          <span style="font-family:var(--mono);font-size:9px;padding:2px 8px;border-radius:3px;background:#27AE6020;color:#27AE60;">CONNECTED</span>
+        </div>
+        <div style="font-size:12px;color:var(--ink-soft);font-family:var(--mono);">
+          Rank: <strong>#${lcData.ranking}</strong> &nbsp;·&nbsp; Total Solved: <strong>${lcData.totalSolved}</strong>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button onclick="syncLeetCodeFromPage()" class="lc-action-btn">🔄 Refresh Stats</button>
+        <button onclick="unconnectLeetCodeFromPage()" class="lc-action-btn btn-danger">✕ Disconnect</button>
+      </div>
+    </div>`;
+  } else {
+    profileHTML = `<div class="lc-profile-card">
+      <div style="font-family:var(--display);font-weight:700;font-size:16px;margin-bottom:6px;">⚡ Connect LeetCode Account</div>
+      <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px;">Sync your solved count and auto-mark problems you've already solved on LeetCode.</p>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <input type="text" id="lcPageUsernameInput" placeholder="Enter LeetCode username" value="${lcUser}"
+          style="font-size:12px;font-family:var(--mono);padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);min-width:220px;">
+        <button onclick="saveAndSyncLeetCodeFromPage()" class="lc-action-btn btn-primary">⚡ Connect &amp; Sync</button>
+      </div>
+    </div>`;
+  }
+
+  // — Actions bar
+  const actionsHTML = `<div class="lc-actions-bar">
+    ${lcData ? `<button id="syncSolvedBtn" onclick="syncSolvedFromLeetCode()" class="lc-action-btn btn-primary">🔄 Sync Solved Status</button>` : ''}
+    <button onclick="triggerFileImport()" class="lc-action-btn">📥 Import CSV / Excel</button>
+    <button onclick="downloadCSVTemplate()" class="lc-action-btn">📋 Download Template</button>
+    ${customProbs.length > 0 ? `<button onclick="clearCustomProblems()" class="lc-action-btn btn-danger">🗑 Clear Imported (${customProbs.length})</button>` : ''}
+  </div>`;
+
+  // — Curated pattern cards (2-column grid)
+  const patternCards = LEETCODE_QUESTIONS_DATA.map(group => {
+    const totalQ = group.questions.length;
+    const doneQ = group.questions.filter(q => S.leetcodeQuestions && S.leetcodeQuestions[group.id + '-' + q.id]).length;
+    const pct = totalQ ? Math.round((doneQ / totalQ) * 100) : 0;
+    const listHTML = group.questions.map(q => {
+      const qKey = group.id + '-' + q.id;
+      const checked = !!(S.leetcodeQuestions && S.leetcodeQuestions[qKey]);
+      const dc = q.difficulty === 'Easy' ? '#27AE60' : q.difficulty === 'Medium' ? '#E67E22' : '#C0392B';
+      return `<div class="lc-question-row">
+        <input type="checkbox" class="lc-question-check" ${checked ? 'checked' : ''} onchange="toggleLeetCodeQuestion('${group.id}','${q.id}',this)">
+        <a href="${q.url}" target="_blank" class="lc-question-name${checked ? ' done' : ''}">${q.name}</a>
+        <a href="${q.url}" target="_blank" class="lc-open-link" title="Open on LeetCode">↗</a>
+        <span class="lc-diff-badge" style="color:${dc};background:${dc}22;">${q.difficulty}</span>
+      </div>`;
+    }).join('');
+    return `<div class="sec-card">
+      <div class="sc-head" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <div class="sc-title">${group.pattern}</div>
+          <div class="sc-desc">${doneQ} / ${totalQ} solved</div>
+        </div>
+        <div style="text-align:right;min-width:90px;">
+          <div style="font-size:10px;font-family:var(--mono);font-weight:700;color:${pct===100?'var(--accent2)':'var(--ink-faint)'};margin-bottom:5px;">${pct}%</div>
+          <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${pct===100?'var(--accent2)':'var(--accent)'};"></div></div>
+        </div>
+      </div>
+      <div class="sc-body" style="padding-top:4px;padding-bottom:4px;">${listHTML}</div>
+    </div>`;
+  }).join('');
+
+  // — Custom imported problems
+  let customHTML = '';
+  if (customProbs.length > 0) {
+    const byPattern = {};
+    customProbs.forEach(p => { const pat = p.pattern || 'Custom'; if (!byPattern[pat]) byPattern[pat] = []; byPattern[pat].push(p); });
+    const customCards = Object.entries(byPattern).map(([pat, probs]) => {
+      const doneC = probs.filter(p => S.leetcodeQuestions && S.leetcodeQuestions[p.id]).length;
+      const pct = probs.length ? Math.round((doneC / probs.length) * 100) : 0;
+      const listHTML = probs.map(p => {
+        const checked = !!(S.leetcodeQuestions && S.leetcodeQuestions[p.id]);
+        const dc = p.difficulty === 'Easy' ? '#27AE60' : p.difficulty === 'Medium' ? '#E67E22' : '#C0392B';
+        return `<div class="lc-question-row">
+          <input type="checkbox" class="lc-question-check" ${checked ? 'checked' : ''} onchange="toggleCustomQuestion('${p.id}',this)">
+          <a href="${p.url}" target="_blank" class="lc-question-name${checked ? ' done' : ''}">${p.name}</a>
+          <a href="${p.url}" target="_blank" class="lc-open-link" title="Open on LeetCode">↗</a>
+          <span class="lc-diff-badge" style="color:${dc};background:${dc}22;">${p.difficulty}</span>
+          <button class="lc-del-btn" onclick="deleteCustomProblem('${p.id}')" title="Remove problem">✕</button>
+        </div>`;
+      }).join('');
+      return `<div class="sec-card">
+        <div class="sc-head" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <div class="sc-title">${pat} <span style="font-size:11px;font-family:var(--mono);color:var(--ink-faint);font-weight:400;">[imported]</span></div>
+            <div class="sc-desc">${doneC} / ${probs.length} solved</div>
+          </div>
+          <div style="text-align:right;min-width:90px;">
+            <div style="font-size:10px;font-family:var(--mono);font-weight:700;color:${pct===100?'var(--accent2)':'var(--ink-faint)'};margin-bottom:5px;">${pct}%</div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${pct===100?'var(--accent2)':'var(--accent)'};"></div></div>
+          </div>
+        </div>
+        <div class="sc-body" style="padding-top:4px;padding-bottom:4px;">${listHTML}</div>
+      </div>`;
+    }).join('');
+    customHTML = `<div class="lc-section-label">My Imported Problems &mdash; ${doneCustom}/${customProbs.length} solved</div>
+    <div class="lc-patterns-grid">${customCards}</div>`;
+  }
+
+  el.innerHTML = `<div class="wrap">
+    <div class="level-header" style="--lh-color:#E0611C;padding-bottom:20px;margin-bottom:24px;">
+      <div class="lh-breadcrumb">
+        <button class="back-btn" onclick="showPage('home')">← All Levels</button>
+        <span class="bc-sep">/</span>
+        <span class="bc-cur">LeetCode &amp; DSA</span>
+      </div>
+      <div class="lh-tag">
+        <span class="lvl-badge" style="background:#E0611C22;color:#E0611C;font-family:var(--mono);font-size:10px;letter-spacing:.08em;">PRACTICE BOARD</span>
+      </div>
+      <h2 class="lh-title">⚡ LeetCode &amp; DSA Practice</h2>
+      <p class="lh-desc">Track your interview prep by algorithm pattern. Import your own list via CSV/Excel, or sync solved status directly from LeetCode.</p>
+    </div>
+    ${statsHTML}
+    ${profileHTML}
+    ${actionsHTML}
+    <div class="lc-section-label">Curated Interview Questions &mdash; ${doneCurated} / ${totalCurated} solved</div>
+    <div class="lc-patterns-grid">${patternCards}</div>
+    ${customHTML}
+    <footer>LeetCode &amp; DSA Practice Board &middot; All progress saved locally</footer>
+  </div>`;
+}
+
+function saveAndSyncLeetCodeFromPage() {
+  const inp = document.getElementById('lcPageUsernameInput');
+  if (!inp || !inp.value.trim()) { showToast('⚠️ Please enter a LeetCode username.', 'warn'); return; }
+  S.leetcodeUsername = inp.value.trim().replace(/\s+/g, '');
+  saveState();
+  syncLeetCodeFromPage();
+}
+
+async function syncLeetCodeFromPage() {
+  if (!S.leetcodeUsername) return;
+  const btn = event && event.target;
+  if (btn) { btn.textContent = '⏳ Loading...'; btn.disabled = true; }
+
+  const user = S.leetcodeUsername;
+  const ts = Date.now();
+
+  // Parse a profile response and extract the stats we need
+  function extractStats(data) {
+    // Handle raw GraphQL response (matchedUser structure)
+    if (data.data && data.data.matchedUser === null) return null; // user not found
+    if (data.errors && data.errors.length) return null;           // API-level error
+    if (data.data && data.data.matchedUser) {
+      const mu = data.data.matchedUser;
+      const ac = mu.submitStats?.acSubmissionNum || [];
+      const byDiff = (d) => (ac.find(x => x.difficulty === d) || {}).count || 0;
+      return {
+        totalSolved: byDiff('All') || mu.profile?.ranking && 0 || byDiff('Easy') + byDiff('Medium') + byDiff('Hard'),
+        easySolved: byDiff('Easy'),
+        mediumSolved: byDiff('Medium'),
+        hardSolved: byDiff('Hard'),
+        ranking: mu.profile?.ranking || 'N/A'
+      };
+    }
+    // Handle alfa-leetcode-api flat response
+    if (typeof data.totalSolved === 'number') {
+      return {
+        totalSolved: data.totalSolved || 0,
+        easySolved: data.easySolved || 0,
+        mediumSolved: data.mediumSolved || 0,
+        hardSolved: data.hardSolved || 0,
+        ranking: data.ranking || 'N/A'
+      };
+    }
+    return null;
+  }
+
+  async function tryFetch(url) {
+    const r = await fetch(url, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }
+
+  try {
+    let stats = null;
+
+    // Primary: alfa-leetcode-api
+    try {
+      const data = await tryFetch(`https://alfa-leetcode-api.onrender.com/userProfile/${user}?_=${ts}`);
+      stats = extractStats(data);
+    } catch (e1) {
+      // Fallback: faisalshohag API
+      try {
+        const data2 = await tryFetch(`https://leetcode-api-faisalshohag.vercel.app/${user}?_=${ts}`);
+        stats = extractStats(data2);
+      } catch (e2) {
+        throw new Error('Both APIs failed');
+      }
+    }
+
+    if (!stats) {
+      // User not found on LeetCode
+      showToast(
+        `❌ Username "${user}" not found on LeetCode.\n\nPlease check your exact username at leetcode.com/profile`,
+        'err'
+      );
+      // Show a link in the connect card area
+      const inp = document.getElementById('lcPageUsernameInput');
+      if (inp) {
+        inp.style.borderColor = 'var(--accent)';
+        setTimeout(() => { if (inp) inp.style.borderColor = ''; }, 3000);
+      }
+      return;
+    }
+
+    S.leetcodeData = stats;
+    saveState();
+    renderLeetCodePage();
+    updateAll();
+    showToast(`✅ Connected! ${user} — ${stats.totalSolved} problems solved on LeetCode.`, 'ok');
+
+  } catch (err) {
+    showToast('❌ Could not reach LeetCode API.\n\nCheck your internet connection and try again.', 'err');
+  } finally {
+    if (btn && btn.disabled) { btn.textContent = '🔄 Refresh Stats'; btn.disabled = false; }
+  }
+}
+
+
+function unconnectLeetCodeFromPage() {
+  if (confirm('Disconnect LeetCode account?')) {
+    S.leetcodeUsername = '';
+    S.leetcodeData = null;
+    saveState();
+    renderLeetCodePage();
+    updateAll();
+  }
+}
+
+
+
 
 function toggleTopicNotes(btn) {
   const wrap = btn.closest('[data-tid]');
@@ -1103,7 +1831,7 @@ function getLevelStats(level) {
 // ================================================================
 function updateAll() {
   let allTotal=0, allDone=0;
-  const dsaTotal=Object.values(S.dsa).reduce((a,v)=>a+v,0);
+  const dsaTotal = S.leetcodeData ? S.leetcodeData.totalSolved : Object.values(S.dsa).reduce((a,v)=>a+v,0);
   const confTools=LEVELS.flatMap(l=>l.sections.filter(s=>s.type==='tools').flatMap(s=>s.items))
     .filter(t=>(S.tools[t.id]?.conf||0)===2).length;
   const topicsDone=Object.values(S.topics).filter(v=>v===2).length;
@@ -1201,7 +1929,7 @@ function renderSectionBody(sec) {
     const total=Object.values(S.dsa).reduce((a,v)=>a+v,0);
     const target=sec.patterns.reduce((a,p)=>a+p.target,0);
     const pats=sec.patterns.map(p=>{
-      const val=S.dsa[p.id]||0;
+      const val=getSolvedCountForPattern(p.id);
       const pct=Math.min(100,Math.round((val/p.target)*100));
       return `<div class="dsa-row">
         <span class="dsa-pat-name">${p.name}</span>
@@ -1210,9 +1938,43 @@ function renderSectionBody(sec) {
         <span class="dsa-target-lbl">/${p.target}</span>
       </div>`;
     }).join('');
-    return `<div class="dsa-total-row">
-      <div><div class="dsa-big" id="dsaTotalVal">${total}</div></div>
-      <div class="dsa-big-info">Total Solved<br><span class="dsa-target" id="dsaNote">${total>=target?'🎯 Target reached!':total>=150?`🔥 Great progress! (${total}/${target})`:`Target: ${target} problems`}</span></div>
+
+    const lcUser = S.leetcodeUsername || '';
+    const lcData = S.leetcodeData || null;
+    let lcBadge = '';
+    if (lcData) {
+      lcBadge = `
+      <div style="background:var(--white); border:1px solid var(--line); border-radius:6px; padding:12px; margin-bottom:16px; display:flex; align-items:center; gap:12px; font-family:var(--sans);">
+        <div style="flex:1;">
+          <div style="font-weight:600; font-size:13px; color:var(--ink); display:flex; align-items:center; gap:6px;">
+            <span style="font-size:14px;">⚡</span> LeetCode Profile: <strong style="color:var(--accent);">${lcUser}</strong>
+          </div>
+          <div style="font-size:11px; color:var(--ink-soft); margin-top:3px; font-family:var(--mono);">
+            Rank: ${lcData.ranking} | Solved: ${lcData.totalSolved} (Easy: ${lcData.easySolved}, Med: ${lcData.mediumSolved}, Hard: ${lcData.hardSolved})
+          </div>
+        </div>
+        <button onclick="syncLeetCode()" class="conf-btn" data-conf="2" style="font-size:10px; padding:4px 10px; border-radius:4px; height:28px;">Refresh</button>
+        <button onclick="unconnectLeetCode()" class="conf-btn" data-conf="0" style="font-size:10px; padding:4px 10px; border-radius:4px; height:28px; background:var(--accent-soft); color:var(--accent); border-color:var(--accent-soft);">Disconnect</button>
+      </div>`;
+    } else {
+      lcBadge = `
+      <div style="background:var(--white); border:1px solid var(--line); border-radius:6px; padding:12px; margin-bottom:16px; display:flex; flex-direction:column; gap:8px; font-family:var(--sans);">
+        <div style="font-weight:600; font-size:12px; color:var(--ink); display:flex; align-items:center; gap:6px;">
+          <span>⚡</span> Connect LeetCode Account
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="text" id="lcUsernameInput" placeholder="LeetCode Username" style="flex:1; max-width:200px; font-size:11px; font-family:var(--mono); padding:5px 8px; border:1px solid var(--line); border-radius:4px; background:var(--paper); color:var(--ink);" value="${lcUser}">
+          <button onclick="saveAndSyncLeetCode()" class="conf-btn" data-conf="2" style="font-size:11px; padding:5px 12px; border-radius:4px; height:28px;">Sync stats</button>
+        </div>
+      </div>`;
+    }
+
+    const currentTotal = lcData ? lcData.totalSolved : total;
+
+    return `${lcBadge}
+    <div class="dsa-total-row">
+      <div><div class="dsa-big" id="dsaTotalVal">${currentTotal}</div></div>
+      <div class="dsa-big-info">Total Solved<br><span class="dsa-target" id="dsaNote">${currentTotal>=target?'🎯 Target reached!':currentTotal>=150?`🔥 Great progress! (${currentTotal}/${target})`:`Target: ${target} problems`}</span></div>
     </div>
     <div class="dsa-patterns">${pats}</div>`;
   }
