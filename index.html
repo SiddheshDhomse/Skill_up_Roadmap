@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Engineer Tracker — 15 Levels</title>
+<meta name="description" content="Personal AI Engineer learning tracker across 15 skill levels — from software engineering foundations to production AI deployment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF2F7; --paper2:#E4EAF2; --paper3:#DCE4EF;
+    --ink:#152238; --ink-soft:#4C5C79; --ink-faint:#8494B0;
+    --line:#B7C4D9; --line-strong:#93A4C0;
+    --accent:#E0611C; --accent-soft:#F5D9C6;
+    --accent2:#1E7A5F; --accent2-soft:#CFE6DC;
+    --white:#FAFCFE;
+    --mono:'IBM Plex Mono',monospace; --sans:'IBM Plex Sans',sans-serif; --display:'Space Grotesk',sans-serif;
+    --navw:222px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      linear-gradient(var(--paper2) 1px,transparent 1px) 0 0/100% 32px,
+      linear-gradient(90deg,var(--paper2) 1px,transparent 1px) 0 0/32px 100%,
+      var(--paper);
+    color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent-soft);color:var(--ink);}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* ===== SIDENAV ===== */
+  nav.sidenav{
+    position:fixed;top:0;left:0;width:var(--navw);height:100vh;
+    background:var(--ink);color:var(--paper);z-index:50;
+    padding:20px 16px;display:flex;flex-direction:column;gap:1px;overflow-y:auto;
+  }
+  .nav-brand{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+  .nav-brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);}
+  .nav-item{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:4px;font-size:12.5px;color:#B9C6DE;cursor:pointer;border-left:2px solid transparent;text-decoration:none;transition:all .15s;}
+  .nav-item .n{font-family:var(--mono);font-size:10px;color:#65759A;flex-shrink:0;width:18px;}
+  .nav-item:hover{background:#1E2E4C;color:var(--paper);}
+  .nav-item.active{background:#1E2E4C;color:#fff;border-left:2px solid var(--accent);}
+  .nav-item.active .n{color:var(--accent);}
+  .nav-dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:#2A3958;flex-shrink:0;transition:background .3s;}
+  .nav-dot.nd-active{background:var(--accent);}
+  .nav-dot.nd-done{background:var(--accent2);}
+  .nav-divider{height:1px;background:#2A3958;margin:8px 0;}
+  .nav-foot{margin-top:auto;padding-top:14px;border-top:1px solid #2A3958;display:flex;flex-direction:column;gap:7px;flex-shrink:0;}
+  .nav-foot-note{font-family:var(--mono);font-size:9px;color:#65759A;letter-spacing:.04em;}
+  .nav-btn{background:#1E2E4C;border:1px solid #2A3958;color:#B9C6DE;font-family:var(--mono);font-size:9.5px;padding:7px 10px;border-radius:4px;text-align:center;letter-spacing:.04em;text-transform:uppercase;transition:all .2s;}
+  .nav-btn:hover{background:#2A3958;color:#fff;}
+
+  /* ===== LAYOUT ===== */
+  .site{margin-left:var(--navw);}
+  .wrap{max-width:940px;margin:0 auto;padding:0 32px;}
+
+  /* ===== PAGES ===== */
+  .page{display:none;}
+  .page.pg-active{display:block;}
+
+  /* ===== HERO ===== */
+  header.hero{padding:48px 0 28px;border-bottom:1px solid var(--line);}
+  .tag-row{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-soft);text-transform:uppercase;margin-bottom:16px;}
+  .tag-row .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 3px var(--accent2-soft);}
+  h1.title{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.8vw,42px);line-height:1.06;letter-spacing:-0.02em;max-width:720px;}
+  h1.title em{font-style:normal;color:var(--accent);}
+  .hero-sub{margin-top:14px;max-width:580px;color:var(--ink-soft);font-size:14.5px;}
+
+  /* ===== DASHBOARD ===== */
+  .dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0;}
+  .dash-stat{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:16px 12px;text-align:center;}
+  .dash-stat-val{font-family:var(--display);font-weight:700;font-size:28px;}
+  .dash-stat-lbl{font-family:var(--mono);font-size:9.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;margin-top:3px;}
+  .overall-row{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center;background:var(--ink);border-radius:8px;padding:22px 26px;margin-bottom:28px;}
+  .ring-wrap{position:relative;width:100px;height:100px;}
+  .ring-wrap svg{transform:rotate(-90deg);}
+  .ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .ring-pct{font-family:var(--display);font-weight:700;font-size:22px;color:#fff;}
+  .ring-sub{font-family:var(--mono);font-size:8.5px;color:#8494B0;text-transform:uppercase;}
+  .overall-right h3{font-family:var(--display);color:#fff;font-size:16px;margin-bottom:4px;}
+  .overall-right p{color:#8494B0;font-size:12.5px;line-height:1.5;}
+  .overall-note{font-family:var(--mono);font-size:10px;color:var(--accent);margin-top:10px;}
+
+  /* Level cards grid */
+  .levels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:28px 0;}
+  .level-card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:18px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+  .level-card:hover{border-color:var(--line-strong);box-shadow:0 4px 16px rgba(21,34,56,.1);transform:translateY(-1px);}
+  .level-card::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--lc);}
+  .lc-num{font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-bottom:6px;letter-spacing:.04em;}
+  .lc-title{font-family:var(--display);font-weight:700;font-size:14.5px;line-height:1.2;margin-bottom:4px;}
+  .lc-sub{font-size:11.5px;color:var(--ink-soft);margin-bottom:12px;}
+  .lc-bar{height:4px;background:var(--paper2);border-radius:2px;overflow:hidden;margin-bottom:8px;}
+  .lc-fill{height:100%;border-radius:2px;background:var(--lc);transition:width .5s;}
+  .lc-count{font-family:var(--mono);font-size:10px;color:var(--ink-faint);}
+
+  /* ===== LEVEL PAGE ===== */
+  .level-page-wrap{padding:0;}
+  .level-header{padding:40px 0 24px;border-bottom:1px solid var(--line);position:relative;}
+  .level-header::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:var(--lh-color);}
+  .lh-breadcrumb{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .back-btn{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);background:none;border:1px solid var(--line);border-radius:4px;padding:5px 12px;transition:all .2s;}
+  .back-btn:hover{background:var(--paper2);color:var(--ink);}
+  .bc-sep{color:var(--line-strong);}
+  .bc-cur{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);}
+  .lh-tag{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;display:inline-flex;align-items:center;gap:8px;}
+  .lh-tag .lvl-badge{padding:3px 10px;border-radius:3px;font-weight:600;}
+  h2.lh-title{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.5vw,36px);letter-spacing:-0.02em;line-height:1.1;}
+  .lh-subtitle{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:4px;text-transform:uppercase;letter-spacing:.05em;}
+  .lh-desc{color:var(--ink-soft);font-size:14px;margin-top:12px;max-width:620px;}
+  .lh-prog-row{display:flex;align-items:center;gap:14px;margin-top:18px;}
+  .lh-prog-bar{flex:1;height:8px;background:var(--paper2);border-radius:4px;overflow:hidden;max-width:400px;}
+  .lh-prog-fill{height:100%;border-radius:4px;transition:width .5s;background:var(--lh-color);}
+  .lh-prog-text{font-family:var(--mono);font-size:11px;color:var(--ink-faint);}
+  .lh-nav-row{display:flex;gap:10px;margin-top:16px;}
+  .lh-nav-btn{font-family:var(--mono);font-size:10.5px;padding:6px 14px;border-radius:4px;border:1px solid var(--line);background:var(--white);color:var(--ink-soft);transition:all .2s;}
+  .lh-nav-btn:hover{background:var(--paper2);color:var(--ink);}
+  .level-sections{padding:28px 0 56px;display:flex;flex-direction:column;gap:18px;}
+
+  /* Section Cards */
+  .sec-card{background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  .sc-head{padding:16px 22px;border-bottom:1px solid var(--paper2);}
+  .sc-title{font-family:var(--display);font-weight:600;font-size:15px;}
+  .sc-desc{font-size:12.5px;color:var(--ink-soft);margin-top:4px;}
+  .sc-body{padding:16px 22px;}
+
+  /* Topics grid */
+  .topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2px 16px;}
+  .topic-item{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--paper2);}
+  .topic-item:last-child{border-bottom:none;}
+  /* Custom 3-state checkbox */
+  .topic-btn{
+    flex-shrink:0;width:20px;height:20px;margin-top:1px;
+    border-radius:4px;border:2px solid var(--line-strong);
+    background:var(--white);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;font-family:var(--mono);
+    color:transparent;padding:0;line-height:1;
+    transition:all .18s ease;
+  }
+  .topic-btn:hover{border-color:var(--ink-soft);transform:scale(1.1);}
+  /* State 0 — Not Started: empty bordered square */
+  .topic-btn[data-st="0"]{background:var(--white);border-color:var(--line-strong);color:transparent;}
+  .topic-btn[data-st="0"]:hover{border-color:var(--ink);}
+  /* State 1 — In Progress: orange tinted with dash */
+  .topic-btn[data-st="1"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);}
+  /* State 2 — Done: solid green with checkmark */
+  .topic-btn[data-st="2"]{background:var(--accent2);border-color:var(--accent2);color:#fff;}
+  /* Topic text states */
+  .topic-text{font-size:12.5px;color:var(--ink);line-height:1.4;transition:color .18s;}
+  .topic-text.ts1{color:var(--accent);font-weight:500;}
+  .topic-text.ts2{color:var(--ink-faint);text-decoration:line-through;font-weight:400;}
+
+  /* Tools list */
+  .tool-ms{border-bottom:1px solid var(--paper2);padding:10px 0;}
+  .tool-ms:last-child{border-bottom:none;}
+  .tool-ms-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .tool-ms-name{font-family:var(--mono);font-weight:600;font-size:12px;color:var(--ink);min-width:160px;}
+  .tool-ms-name .have-tag{color:var(--accent2);font-size:9.5px;font-weight:400;margin-left:4px;}
+  .tool-ms-desc{font-size:12px;color:var(--ink-soft);flex:1;min-width:120px;}
+  .conf-btn{font-family:var(--mono);font-size:10.5px;padding:4px 11px;border-radius:3px;border:1px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap;}
+  .conf-btn[data-conf="0"]{background:var(--paper2);color:var(--ink-faint);border-color:var(--line);}
+  .conf-btn[data-conf="1"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft);}
+  .conf-btn[data-conf="2"]{background:var(--accent2-soft);color:var(--accent2);border-color:var(--accent2-soft);}
+  .notes-tog{background:none;border:none;cursor:pointer;font-size:14px;padding:2px 4px;border-radius:3px;opacity:.45;transition:opacity .2s;}
+  .notes-tog:hover,.notes-tog.nt-on{opacity:1;}
+  .tool-notes-wrap{margin-top:8px;display:none;}
+  .tool-notes-area{width:100%;min-height:52px;font-family:var(--sans);font-size:12px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:8px 12px;resize:vertical;}
+  .tool-notes-area:focus{outline:1px solid var(--accent2);background:var(--white);}
+
+  /* DSA tracker */
+  .dsa-total-row{display:flex;align-items:flex-end;gap:16px;margin-bottom:18px;}
+  .dsa-big{font-family:var(--display);font-weight:700;font-size:36px;color:var(--accent);line-height:1;}
+  .dsa-big-info{font-family:var(--mono);font-size:10px;color:var(--ink-faint);text-transform:uppercase;line-height:1.8;}
+  .dsa-target{font-family:var(--mono);font-size:11px;color:var(--accent2);}
+  .dsa-patterns{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 20px;}
+  .dsa-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--paper2);}
+  .dsa-row:last-child{border-bottom:none;}
+  .dsa-pat-name{font-size:12.5px;color:var(--ink);flex:1;}
+  .dsa-inp{width:52px;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:4px 6px;font-family:var(--mono);font-size:12px;color:var(--ink);text-align:center;}
+  .dsa-inp:focus{outline:1px solid var(--accent2);background:var(--white);}
+  .dsa-mini-bar{width:70px;height:4px;background:var(--paper2);border-radius:2px;overflow:hidden;flex-shrink:0;}
+  .dsa-mini-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s;}
+  .dsa-target-lbl{font-family:var(--mono);font-size:9.5px;color:var(--ink-faint);white-space:nowrap;}
+
+  /* Resources */
+  .res-item{display:flex;align-items:flex-start;gap:14px;padding:10px 0;border-bottom:1px solid var(--paper2);}
+  .res-item:last-child{border-bottom:none;}
+  .res-main{flex:1;}
+  .res-name{font-size:13px;color:var(--ink);font-weight:500;}
+  .res-detail{font-size:11.5px;color:var(--ink-faint);margin-top:3px;}
+  .read-btn{font-family:var(--mono);font-size:10px;padding:5px 12px;border-radius:3px;border:1px solid var(--line);background:var(--paper2);color:var(--ink-faint);transition:all .2s;white-space:nowrap;flex-shrink:0;}
+  .read-btn.rb-done{background:var(--accent2-soft);color:var(--accent2);border-color:var(--accent2-soft);}
+
+  /* Progress bar generic */
+  .prog-bar{height:6px;background:var(--paper2);border-radius:3px;overflow:hidden;}
+  .prog-fill{height:100%;border-radius:3px;transition:width .6s;background:linear-gradient(90deg,var(--accent2),#2DA07C);}
+
+  /* ===== FOOTER ===== */
+  footer{padding:24px 0 52px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--ink-faint);}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:960px){
+    :root{--navw:0px;}
+    nav.sidenav{position:sticky;top:0;width:100%;height:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:10px 14px;gap:4px;align-items:center;z-index:60;}
+    .nav-brand{margin-bottom:0;flex:0 0 auto;}
+    .nav-item{flex:0 0 auto;white-space:nowrap;border-left:none;border-bottom:2px solid transparent;padding:7px 10px;}
+    .nav-item.active{border-left:none;border-bottom:2px solid var(--accent);}
+    .nav-divider{display:none;}
+    .nav-dot{display:none;}
+    .nav-foot{display:none;}
+    .site{margin-left:0;}
+    .levels-grid{grid-template-columns:repeat(2,1fr);}
+    .dash-stats{grid-template-columns:repeat(2,1fr);}
+    .overall-row{grid-template-columns:1fr;}
+  }
+  @media(max-width:640px){
+    .levels-grid{grid-template-columns:1fr;}
+    .topics-grid{grid-template-columns:1fr;}
+    .dsa-patterns{grid-template-columns:1fr;}
+  }
+
+  /* Import dialog */
+  .dialog-ov{display:none;position:fixed;inset:0;background:rgba(21,34,56,.65);z-index:100;align-items:center;justify-content:center;}
+  .dialog-ov.dl-open{display:flex;}
+  .dialog-box{background:var(--white);border-radius:8px;padding:26px;max-width:460px;width:90%;}
+  .dialog-box h3{font-family:var(--display);font-weight:700;font-size:17px;margin-bottom:8px;}
+  .dialog-box p{font-size:13px;color:var(--ink-soft);margin-bottom:12px;}
+  .import-ta{width:100%;min-height:100px;font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:10px;background:var(--paper);color:var(--ink);resize:vertical;margin-bottom:12px;}
+  .dialog-acts{display:flex;gap:10px;justify-content:flex-end;}
+  .btn-pri{font-family:var(--mono);font-size:11px;padding:8px 18px;background:var(--ink);color:#fff;border:none;border-radius:4px;}
+  .btn-sec{font-family:var(--mono);font-size:11px;padding:8px 18px;background:var(--paper2);color:var(--ink);border:1px solid var(--line);border-radius:4px;}
+</style>
+</head>
+<body>
+
+<!-- ===== SIDENAV ===== -->
+<nav class="sidenav" id="sidenav">
+  <div class="nav-brand"><span class="dot"></span>AI TRACKER</div>
+  <a class="nav-item active" data-page="home" onclick="showPage('home')"><span class="n">◎</span>Dashboard</a>
+  <div class="nav-divider"></div>
+  <a class="nav-item" data-page="l1" onclick="showPage('l1')"><span class="n">01</span>Software Eng<span class="nav-dot" id="nd-l1"></span></a>
+  <a class="nav-item" data-page="l2" onclick="showPage('l2')"><span class="n">02</span>AI Fundamentals<span class="nav-dot" id="nd-l2"></span></a>
+  <a class="nav-item" data-page="l3" onclick="showPage('l3')"><span class="n">03</span>LLM Engineering<span class="nav-dot" id="nd-l3"></span></a>
+  <a class="nav-item" data-page="l4" onclick="showPage('l4')"><span class="n">04</span>Production AI<span class="nav-dot" id="nd-l4"></span></a>
+  <a class="nav-item" data-page="l5" onclick="showPage('l5')"><span class="n">05</span>Databases<span class="nav-dot" id="nd-l5"></span></a>
+  <a class="nav-item" data-page="l6" onclick="showPage('l6')"><span class="n">06</span>Observability<span class="nav-dot" id="nd-l6"></span></a>
+  <a class="nav-item" data-page="l7" onclick="showPage('l7')"><span class="n">07</span>Data Engineering<span class="nav-dot" id="nd-l7"></span></a>
+  <a class="nav-item" data-page="l8" onclick="showPage('l8')"><span class="n">08</span>Testing<span class="nav-dot" id="nd-l8"></span></a>
+  <a class="nav-item" data-page="l9" onclick="showPage('l9')"><span class="n">09</span>Security<span class="nav-dot" id="nd-l9"></span></a>
+  <a class="nav-item" data-page="l10" onclick="showPage('l10')"><span class="n">10</span>Deployment<span class="nav-dot" id="nd-l10"></span></a>
+  <a class="nav-item" data-page="l11" onclick="showPage('l11')"><span class="n">11</span>AI Evaluation<span class="nav-dot" id="nd-l11"></span></a>
+  <a class="nav-item" data-page="l12" onclick="showPage('l12')"><span class="n">12</span>Open Source LLMs<span class="nav-dot" id="nd-l12"></span></a>
+  <a class="nav-item" data-page="l13" onclick="showPage('l13')"><span class="n">13</span>MLOps<span class="nav-dot" id="nd-l13"></span></a>
+  <a class="nav-item" data-page="l14" onclick="showPage('l14')"><span class="n">14</span>Linux<span class="nav-dot" id="nd-l14"></span></a>
+  <a class="nav-item" data-page="l15" onclick="showPage('l15')"><span class="n">15</span>Git Expert<span class="nav-dot" id="nd-l15"></span></a>
+  <div class="nav-foot">
+    <div class="nav-foot-note">15 LEVELS · AI ENGINEER TRACK</div>
+    <button class="nav-btn" onclick="exportData()">↓ Export Progress</button>
+    <button class="nav-btn" onclick="openImport()">↑ Import Progress</button>
+  </div>
+</nav>
+
+<div class="site">
+  <!-- HOME PAGE -->
+  <div class="page pg-active" id="pg-home">
+    <div class="wrap">
+      <header class="hero">
+        <div class="tag-row"><span class="dot"></span>LEARNING TRACKER — AI ENGINEER, 15-LEVEL CURRICULUM</div>
+        <h1 class="title">15 levels from <em>software foundations</em> to production AI.</h1>
+        <p class="hero-sub">Your personal marksheet across every skill an AI Engineer needs. Click any topic to track progress, rate tool confidence, and track DSA by pattern. All saved locally in your browser.</p>
+      </header>
+
+      <div class="dash-stats">
+        <div class="dash-stat"><div class="dash-stat-val" id="st-topics" style="color:var(--accent)">0</div><div class="dash-stat-lbl">Topics Done</div></div>
+        <div class="dash-stat"><div class="dash-stat-val" id="st-tools" style="color:var(--accent2)">0</div><div class="dash-stat-lbl">Tools Confident</div></div>
+        <div class="dash-stat"><div class="dash-stat-val" id="st-dsa" style="color:#1D6BBF">0</div><div class="dash-stat-lbl">DSA Solved</div></div>
+        <div class="dash-stat"><div class="dash-stat-val" id="st-res" style="color:#7B4FCF">0</div><div class="dash-stat-lbl">Resources Read</div></div>
+      </div>
+
+      <div class="overall-row">
+        <div class="ring-wrap">
+          <svg width="100" height="100" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#2A3958" stroke-width="9"/>
+            <circle id="ringFill" cx="50" cy="50" r="40" fill="none" stroke="#E0611C" stroke-width="9"
+              stroke-dasharray="251.33" stroke-dashoffset="251.33" stroke-linecap="round"
+              style="transition:stroke-dashoffset .8s ease;"/>
+          </svg>
+          <div class="ring-text"><div class="ring-pct" id="ringPct">0%</div><div class="ring-sub">Done</div></div>
+        </div>
+        <div class="overall-right">
+          <h3>Overall Readiness</h3>
+          <p id="overallNote">Complete topics across all 15 levels to track your AI engineer readiness. Start from Level 01 and work through sequentially.</p>
+          <div class="overall-note" id="overallLevelNote">Begin with Level 01 — Software Engineering foundations are mandatory.</div>
+        </div>
+      </div>
+
+      <div class="levels-grid" id="levelsGrid"></div>
+
+      <footer>AI ENGINEER TRACKER v2 · 15 Levels · All progress saved locally · Built for full-time learners</footer>
+    </div>
+  </div>
+
+  <!-- LEVEL PAGES (filled by JS) -->
+  <div class="page" id="pg-l1"></div>
+  <div class="page" id="pg-l2"></div>
+  <div class="page" id="pg-l3"></div>
+  <div class="page" id="pg-l4"></div>
+  <div class="page" id="pg-l5"></div>
+  <div class="page" id="pg-l6"></div>
+  <div class="page" id="pg-l7"></div>
+  <div class="page" id="pg-l8"></div>
+  <div class="page" id="pg-l9"></div>
+  <div class="page" id="pg-l10"></div>
+  <div class="page" id="pg-l11"></div>
+  <div class="page" id="pg-l12"></div>
+  <div class="page" id="pg-l13"></div>
+  <div class="page" id="pg-l14"></div>
+  <div class="page" id="pg-l15"></div>
+</div>
+
+<div class="dialog-ov" id="importDialog">
+  <div class="dialog-box">
+    <h3>Import Progress</h3>
+    <p>Paste your previously exported JSON below. This will overwrite your current data.</p>
+    <textarea class="import-ta" id="importTa" placeholder='{"topics":{},"tools":{},...}'></textarea>
+    <div class="dialog-acts">
+      <button class="btn-sec" onclick="closeImport()">Cancel</button>
+      <button class="btn-pri" onclick="doImport()">Import & Restore</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================================================================
+// LEVEL DATA
+// ================================================================
+const LEVELS = [
+  {
+    id:'l1', num:1, color:'#E0611C',
+    title:'Excellent Software Engineer',
+    subtitle:'MANDATORY FOUNDATION',
+    desc:'Many AI engineers fail interviews because they are weak software engineers. Master this level before any other.',
+    sections:[
+      { id:'s-py', title:'Python (Expert)', desc:'Not just syntax — master these concepts deeply.',
+        type:'topics', items:[
+          {id:'l1-py-async',  t:'Async Python (asyncio, event loop, coroutines)'},
+          {id:'l1-py-thread', t:'Multithreading (threading module, GIL awareness)'},
+          {id:'l1-py-mp',     t:'Multiprocessing (process pools, shared memory)'},
+          {id:'l1-py-gen',    t:'Generators & Iterators (yield, send, throw)'},
+          {id:'l1-py-dec',    t:'Decorators (functools, wraps, class decorators)'},
+          {id:'l1-py-ctx',    t:'Context Managers (__enter__, __exit__, contextlib)'},
+          {id:'l1-py-type',   t:'Type Hinting & mypy (generics, Protocol, TypeVar)'},
+          {id:'l1-py-dc',     t:'Dataclasses (fields, frozen, post_init)'},
+          {id:'l1-py-pyd',    t:'Pydantic (validation, serialization, v2 model_validator)'},
+          {id:'l1-py-prof',   t:'Profiling (cProfile, line_profiler, py-spy)'},
+          {id:'l1-py-mem',    t:'Memory Optimization (tracemalloc, __slots__, weak refs)'},
+        ]
+      },
+      { id:'s-books', title:'Python Books', desc:'Read at least one cover to cover.',
+        type:'resources', items:[
+          {id:'l1-bk-fluent', name:'Fluent Python — Luciano Ramalho',      detail:'Deep Python internals, data model, concurrency'},
+          {id:'l1-bk-eff',    name:'Effective Python — Brett Slatkin',     detail:'90 specific ways to write better Python'},
+        ]
+      },
+      { id:'s-dsa', title:'DSA (Interview Level)', desc:'250–350 problems total. Not competitive programming — interview-focused pattern recognition. Track solved problems per pattern below.',
+        type:'dsa',
+        patterns:[
+          {id:'dsa-arrays',   name:'Arrays & Strings',       target:45},
+          {id:'dsa-hashmaps', name:'Hashmaps & Sets',         target:25},
+          {id:'dsa-trees',    name:'Trees & BST',             target:35},
+          {id:'dsa-graphs',   name:'Graphs & BFS/DFS',        target:35},
+          {id:'dsa-heaps',    name:'Heaps & Priority Queues', target:20},
+          {id:'dsa-dp',       name:'Dynamic Programming',     target:50},
+          {id:'dsa-sliding',  name:'Sliding Window',          target:20},
+          {id:'dsa-binary',   name:'Binary Search',           target:25},
+          {id:'dsa-tries',    name:'Tries',                   target:15},
+        ]
+      },
+      { id:'s-sql', title:'SQL (Expert Level)', desc:'Production-level SQL. Know these deeply.',
+        type:'topics', items:[
+          {id:'l1-sql-win',  t:'Window Functions (ROW_NUMBER, RANK, LAG, LEAD, NTILE)'},
+          {id:'l1-sql-cte',  t:'Recursive CTEs (hierarchical queries, graph traversal)'},
+          {id:'l1-sql-opt',  t:'Query Optimization & EXPLAIN ANALYZE'},
+          {id:'l1-sql-idx',  t:'Indexing (B-tree, Hash, Partial, Composite, GIN)'},
+          {id:'l1-sql-txn',  t:'Transactions & ACID (isolation levels, deadlocks)'},
+          {id:'l1-sql-pg',   t:'PostgreSQL advanced features (JSONB, full-text search)'},
+        ]
+      },
+      { id:'s-sd', title:'System Design', desc:'Resources: Alex Xu (System Design Interview), ByteByteGo.',
+        type:'topics', items:[
+          {id:'l1-sd-lb',    t:'Load Balancing (L4 vs L7, algorithms, health checks)'},
+          {id:'l1-sd-cache', t:'Caching patterns (cache-aside, write-through, CDN)'},
+          {id:'l1-sd-redis', t:'Redis (data structures, pub/sub, persistence, clustering)'},
+          {id:'l1-sd-mq',    t:'Message Queues (Kafka, RabbitMQ, SQS — when to use each)'},
+          {id:'l1-sd-rate',  t:'Rate Limiting (token bucket, sliding window log, fixed window)'},
+          {id:'l1-sd-dist',  t:'Distributed Systems (CAP theorem, consistency, partitioning)'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l2', num:2, color:'#1D6BBF',
+    title:'AI Fundamentals',
+    subtitle:'MATH & CORE ML',
+    desc:'Understand the math behind AI. You cannot engineer what you do not understand.',
+    sections:[
+      { id:'s-math', title:'Mathematics', desc:'The foundation that makes everything else make sense.',
+        type:'topics', items:[
+          {id:'l2-la',   t:'Linear Algebra (vectors, matrices, eigenvalues, SVD, PCA)'},
+          {id:'l2-prob', t:'Probability Theory (Bayes, distributions, sampling, MLE)'},
+          {id:'l2-stat', t:'Statistics (hypothesis testing, confidence intervals, A/B)'},
+          {id:'l2-opt',  t:'Optimization (convex vs non-convex, KKT conditions)'},
+          {id:'l2-gd',   t:'Gradient Descent (SGD, Adam, learning rate schedules, warmup)'},
+          {id:'l2-bp',   t:'Backpropagation (chain rule, computational graphs, vanishing gradients)'},
+        ]
+      },
+      { id:'s-ml', title:'Machine Learning (Scikit-Learn)', desc:'Know these algorithms and when to actually use them.',
+        type:'topics', items:[
+          {id:'l2-ml-reg',  t:'Regression (Linear, Logistic, Ridge, Lasso, ElasticNet)'},
+          {id:'l2-ml-tree', t:'Decision Trees (splitting criteria, pruning, depth control)'},
+          {id:'l2-ml-rf',   t:'Random Forest & ensemble methods (bagging, boosting)'},
+          {id:'l2-ml-xgb',  t:'XGBoost & gradient boosting (GBDT, LightGBM, CatBoost)'},
+          {id:'l2-ml-eval', t:'Evaluation Metrics (F1, ROC-AUC, RMSE, precision/recall tradeoffs)'},
+          {id:'l2-ml-cv',   t:'Cross-validation & hyperparameter tuning (GridSearch, Optuna)'},
+          {id:'l2-ml-pipe', t:'Scikit-Learn Pipelines & feature engineering (imputers, scalers)'},
+        ]
+      },
+      { id:'s-dl', title:'Deep Learning (PyTorch)', desc:'Build from scratch first, then use higher-level libraries.',
+        type:'topics', items:[
+          {id:'l2-dl-cnn',  t:'CNN (conv layers, pooling, receptive field, image classification)'},
+          {id:'l2-dl-rnn',  t:'RNN (sequence modeling, teacher forcing, BPTT)'},
+          {id:'l2-dl-lstm', t:'LSTM & GRU (gates, hidden state, sequence-to-sequence)'},
+          {id:'l2-dl-tf',   t:'Transformers (encoder-decoder, self-attention, feed-forward)'},
+          {id:'l2-dl-attn', t:'Attention mechanism (scaled dot-product, multi-head, cross-attention)'},
+          {id:'l2-dl-diff', t:'Diffusion basics (DDPM, DDIM, score matching, noise schedule)'},
+          {id:'l2-dl-pt',   t:'PyTorch (autograd, DataLoader, custom Dataset, AMP, training loops)'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l3', num:3, color:'#7B4FCF',
+    title:'LLM Engineering',
+    subtitle:'WHERE AI ENGINEERS MAKE MONEY',
+    desc:'This is the core specialization. Master all of these — they appear in every senior AI engineer interview.',
+    sections:[
+      { id:'s-llm-core', title:'Core LLM Concepts', desc:'Deep conceptual understanding required, not just API calls.',
+        type:'topics', items:[
+          {id:'l3-tok',   t:'Tokenization (BPE, WordPiece, SentencePiece, tiktoken)'},
+          {id:'l3-emb',   t:'Embeddings (dense, sparse, late interaction, matryoshka)'},
+          {id:'l3-vs',    t:'Vector Search (ANN, HNSW, IVF, product quantization)'},
+          {id:'l3-rag',   t:'RAG — Retrieval Augmented Generation (naive → advanced → agentic)'},
+          {id:'l3-pe',    t:'Prompt Engineering (CoT, few-shot, system prompts, role prompting)'},
+          {id:'l3-fc',    t:'Function Calling (schema design, parallel calls, error handling)'},
+          {id:'l3-tc',    t:'Tool Calling & tool-use patterns (ReAct, plan-and-execute)'},
+          {id:'l3-so',    t:'Structured Outputs (JSON mode, constrained decoding, grammar)'},
+          {id:'l3-mem',   t:'Agent Memory (episodic, semantic, procedural, working memory)'},
+          {id:'l3-mas',   t:'Multi-Agent Systems (orchestrator-worker, debate, reflection)'},
+          {id:'l3-mcp',   t:'MCP — Model Context Protocol (servers, tools, resources, prompts)'},
+          {id:'l3-ctx',   t:'Context Engineering (compression, memory retrieval, context windows)'},
+          {id:'l3-lco',   t:'Long Context Optimization (chunking strategies, reranking, lost-in-middle)'},
+          {id:'l3-guard', t:'Guardrails (input/output filtering, constitutional AI, NeMo)'},
+          {id:'l3-eval',  t:'Model Evaluation (automated, human, LLM-as-judge, G-Eval)'},
+          {id:'l3-hall',  t:'Hallucination Reduction (grounding, citation, self-consistency, verification)'},
+        ]
+      },
+      { id:'s-llm-libs', title:'LLM Libraries & SDKs', desc:'Know these well enough to build production systems with them.',
+        type:'tools', items:[
+          {id:'l3-lg',    name:'LangGraph',      desc:'stateful agent & workflow orchestration'},
+          {id:'l3-li',    name:'LlamaIndex',     desc:'data indexing, RAG pipelines, query engines'},
+          {id:'l3-dspy',  name:'DSPy',           desc:'prompt programming, self-optimizing prompts'},
+          {id:'l3-hay',   name:'Haystack',       desc:'production NLP & RAG pipelines'},
+          {id:'l3-lite',  name:'LiteLLM',        desc:'unified LLM API gateway, cost tracking'},
+          {id:'l3-instr', name:'Instructor',     desc:'structured extraction via Pydantic'},
+          {id:'l3-pydai', name:'PydanticAI',     desc:'type-safe LLM agent framework'},
+          {id:'l3-oai',   name:'OpenAI SDK',     desc:'official Python client, streaming, tools'},
+          {id:'l3-ant',   name:'Anthropic SDK',  desc:'official Anthropic client, Claude APIs'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l4', num:4, color:'#152238',
+    title:'Production AI',
+    subtitle:'SENIOR vs BEGINNER',
+    desc:'This separates seniors from beginners. Every item here must be production-ready, not tutorial-grade.',
+    sections:[
+      { id:'s-fastapi', title:'FastAPI (Expert)', desc:'The default backend for production AI services.',
+        type:'topics', items:[
+          {id:'l4-fa-auth',   t:'Authentication (OAuth2, JWT, API keys, middleware)'},
+          {id:'l4-fa-stream', t:'Streaming responses (SSE, chunked transfer encoding)'},
+          {id:'l4-fa-ws',     t:'WebSockets (real-time bidirectional communication)'},
+          {id:'l4-fa-bg',     t:'Background Tasks & Celery/ARQ integration'},
+          {id:'l4-fa-di',     t:'Dependency Injection (lifespan events, nested deps)'},
+          {id:'l4-fa-mid',    t:'Middleware & global exception handlers'},
+          {id:'l4-fa-perf',   t:'Performance (async, connection pooling, response caching)'},
+        ]
+      },
+      { id:'s-docker', title:'Docker (Know Everything)', desc:'Every AI service you build will live in a container.',
+        type:'topics', items:[
+          {id:'l4-dk-img',  t:'Images (layer caching, .dockerignore, base image choice)'},
+          {id:'l4-dk-vol',  t:'Volumes & bind mounts (data persistence strategies)'},
+          {id:'l4-dk-net',  t:'Networks (bridge, host, overlay, DNS resolution)'},
+          {id:'l4-dk-cmp',  t:'Docker Compose (multi-service stacks, health checks, depends_on)'},
+          {id:'l4-dk-ms',   t:'Multi-stage builds (minimize image size for production)'},
+          {id:'l4-dk-sec',  t:'Security (non-root user, read-only filesystem, secrets scanning)'},
+        ]
+      },
+      { id:'s-k8s', title:'Kubernetes', desc:'Required for deploying at any meaningful scale.',
+        type:'topics', items:[
+          {id:'l4-k8-pods', t:'Pods (init containers, sidecars, resource limits/requests)'},
+          {id:'l4-k8-svc',  t:'Services (ClusterIP, NodePort, LoadBalancer, ExternalName)'},
+          {id:'l4-k8-dep',  t:'Deployments (rolling updates, rollbacks, readiness probes)'},
+          {id:'l4-k8-ing',  t:'Ingress & ingress controllers (NGINX, cert-manager, TLS)'},
+          {id:'l4-k8-cm',   t:'ConfigMaps & Secrets (environment, volume, external secrets)'},
+          {id:'l4-k8-helm', t:'Helm (charts, templates, values, releases, hooks)'},
+          {id:'l4-k8-hpa',  t:'HPA / VPA / KEDA — autoscaling for AI workloads'},
+        ]
+      },
+      { id:'s-cloud', title:'Cloud — Choose ONE Deeply (AWS Preferred)', desc:'Go deep on one. Shallow on all is worthless.',
+        type:'topics', items:[
+          {id:'l4-aws-ec2', t:'EC2 (instance types for GPU, spot instances, AMIs, ASG)'},
+          {id:'l4-aws-s3',  t:'S3 (lifecycle policies, versioning, presigned URLs, events)'},
+          {id:'l4-aws-lmb', t:'Lambda (cold starts, layers, provisioned concurrency)'},
+          {id:'l4-aws-iam', t:'IAM (roles, policies, least privilege, cross-account)'},
+          {id:'l4-aws-ecs', t:'ECS (task definitions, services, Fargate, service discovery)'},
+          {id:'l4-aws-eks', t:'EKS (managed node groups, Karpenter, GPU nodes)'},
+          {id:'l4-aws-rds', t:'RDS (PostgreSQL, Multi-AZ, read replicas, RDS Proxy)'},
+          {id:'l4-aws-cw',  t:'CloudWatch (logs, metrics, dashboards, alarms, X-Ray)'},
+        ]
+      },
+      { id:'s-cicd', title:'CI/CD & Infrastructure as Code', desc:'Automate everything. Never deploy manually.',
+        type:'topics', items:[
+          {id:'l4-ci-gha', t:'GitHub Actions (workflows, matrix builds, reusable actions, OIDC)'},
+          {id:'l4-ci-ado', t:'Azure DevOps (pipelines, artifact feeds, service connections)'},
+          {id:'l4-ci-jen', t:'Jenkins basics (Jenkinsfile, plugins, shared libraries)'},
+          {id:'l4-ci-tf',  t:'Terraform (providers, state, modules, workspaces, remote backend)'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l5', num:5, color:'#1E7A5F',
+    title:'Databases',
+    subtitle:'DATA LAYER',
+    desc:'Every production system needs the right database for the job. Know when to use each one.',
+    sections:[
+      { id:'s-relational', title:'Relational (SQL)', type:'topics', items:[
+          {id:'l5-pg-json',  t:'PostgreSQL JSONB (indexing, operators, GIN indexes)'},
+          {id:'l5-pg-perf',  t:'PostgreSQL performance tuning (autovacuum, connection pooling)'},
+          {id:'l5-pg-rep',   t:'Replication & high availability (streaming, logical, Patroni)'},
+        ]
+      },
+      { id:'s-nosql', title:'NoSQL', type:'tools', items:[
+          {id:'l5-mongo', name:'MongoDB', desc:'document store, aggregation pipeline, Atlas'},
+        ]
+      },
+      { id:'s-cache', title:'Caching', type:'tools', items:[
+          {id:'l5-redis', name:'Redis', desc:'data structures, pub/sub, streams, persistence, clustering'},
+        ]
+      },
+      { id:'s-vdb', title:'Vector Databases', desc:'Pick one and go deep. Qdrant is currently best for self-hosted.',
+        type:'tools', items:[
+          {id:'l5-qdrant',   name:'Qdrant',    desc:'fast, Rust-based, payload filtering, sparse-dense hybrid'},
+          {id:'l5-pinecone', name:'Pinecone',  desc:'fully managed, serverless, namespace isolation'},
+          {id:'l5-milvus',   name:'Milvus',    desc:'open-source, self-hosted scale, Zilliz Cloud'},
+          {id:'l5-weaviate', name:'Weaviate',  desc:'multimodal, GraphQL API, hybrid search built-in'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l6', num:6, color:'#2DA07C',
+    title:'Observability',
+    subtitle:'PRODUCTION AI MONITORING',
+    desc:'Production AI needs monitoring. You cannot improve what you cannot measure. You cannot debug what you cannot trace.',
+    sections:[
+      { id:'s-obs-tools', title:'Monitoring & Tracing Tools', type:'tools', items:[
+          {id:'l6-prom',     name:'Prometheus',       desc:'metrics collection, PromQL, alerting rules'},
+          {id:'l6-graf',     name:'Grafana',          desc:'dashboards, data sources, alerting, loki'},
+          {id:'l6-otel',     name:'OpenTelemetry',    desc:'distributed tracing, vendor-neutral SDK/collector'},
+          {id:'l6-langfuse', name:'Langfuse',         desc:'LLM observability, prompt management, datasets'},
+          {id:'l6-phoenix',  name:'Phoenix (Arize)',  desc:'LLM & ML model evaluation, span analysis'},
+          {id:'l6-wb',       name:'Weights & Biases', desc:'experiment tracking, sweeps, model monitoring'},
+        ]
+      },
+      { id:'s-obs-metrics', title:'Key Metrics to Track', desc:'Know which numbers matter and how to alert on them.',
+        type:'topics', items:[
+          {id:'l6-m-tok',   t:'Token usage & cost per request (input/output token tracking)'},
+          {id:'l6-m-lat',   t:'Latency (TTFT, tokens-per-second, P50/P95/P99 percentiles)'},
+          {id:'l6-m-cost',  t:'Cost tracking & budget alerts (per user, per feature)'},
+          {id:'l6-m-acc',   t:'Accuracy / quality metrics over time (eval regression detection)'},
+          {id:'l6-m-trace', t:'Distributed traces & LLM chain debugging (span correlation)'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l7', num:7, color:'#B07D1C',
+    title:'Data Engineering',
+    subtitle:'DATA PIPELINE FUNDAMENTALS',
+    desc:'Understand where your training and inference data comes from. AI is only as good as its data pipeline.',
+    sections:[
+      { id:'s-de', title:'Data Engineering Tools', desc:'Understand conceptually and be able to build with each.',
+        type:'tools', items:[
+          {id:'l7-kafka',   name:'Kafka',          desc:'distributed event streaming, topics, consumer groups'},
+          {id:'l7-rabbit',  name:'RabbitMQ',       desc:'message broker, AMQP, exchanges, queues, bindings'},
+          {id:'l7-airflow', name:'Airflow',        desc:'DAG-based orchestration, operators, XCom, sensors'},
+          {id:'l7-spark',   name:'Spark (basics)', desc:'RDD, DataFrame API, partitioning, distributed shuffle'},
+          {id:'l7-duckdb',  name:'DuckDB',         desc:'in-process analytics SQL, Parquet/CSV/JSON native'},
+          {id:'l7-parquet', name:'Parquet',        desc:'columnar storage, row groups, predicate pushdown'},
+          {id:'l7-polars',  name:'Polars',         desc:'Rust-based DataFrame, lazy API, expression syntax'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l8', num:8, color:'#C0392B',
+    title:'Testing',
+    subtitle:'PEOPLE SKIP THIS — DON\'T',
+    desc:'People skip this. Production AI without tests is a time bomb. Tests are how seniors prove their code works.',
+    sections:[
+      { id:'s-testing', title:'Testing Types & Tools', desc:'Know all of these. Build test suites for every project.',
+        type:'topics', items:[
+          {id:'l8-pytest', t:'pytest (fixtures, parametrize, conftest, plugins, coverage)'},
+          {id:'l8-unit',   t:'Unit tests for ML/AI code (pure functions, determinism)'},
+          {id:'l8-int',    t:'Integration tests (DB, API, external services, test containers)'},
+          {id:'l8-mock',   t:'Mocking (unittest.mock, pytest-mock, respx for httpx)'},
+          {id:'l8-eval',   t:'Evaluation tests (accuracy gates, score thresholds)'},
+          {id:'l8-reg',    t:'Regression tests (golden outputs, snapshot testing)'},
+          {id:'l8-llm',    t:'LLM testing (prompt regression, output quality, toxicity)'},
+          {id:'l8-gold',   t:'Golden datasets (curated test cases, ground truth management)'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l9', num:9, color:'#922B21',
+    title:'Security',
+    subtitle:'VERY IMPORTANT',
+    desc:'Very important and almost always neglected. Security must be built in from day one, not bolted on after.',
+    sections:[
+      { id:'s-sec', title:'Security Topics', desc:'All of these are interview topics at senior levels.',
+        type:'topics', items:[
+          {id:'l9-jwt',     t:'JWT (structure, signing algorithms, validation, expiry, refresh tokens)'},
+          {id:'l9-oauth',   t:'OAuth 2.0 & OpenID Connect (authorization code flow, PKCE, scopes)'},
+          {id:'l9-secrets', t:'Secrets management (HashiCorp Vault, AWS Secrets Manager, env vars)'},
+          {id:'l9-enc',     t:'Encryption at rest & in transit (TLS 1.3, AES-256, RSA, mTLS)'},
+          {id:'l9-pi',      t:'Prompt Injection (direct, indirect, jailbreaks, detection strategies)'},
+          {id:'l9-leak',    t:'Data Leakage prevention (PII in prompts, training data extraction)'},
+          {id:'l9-pii',     t:'PII Detection & redaction (regex patterns, Presidio, ML-based)'},
+          {id:'l9-rl',      t:'Rate Limiting & DDoS protection (API gateways, WAF, Cloudflare)'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l10', num:10, color:'#2E4057',
+    title:'Production Deployment',
+    subtitle:'DEPLOYMENT PLATFORMS',
+    desc:'Know the right platform for each situation. Scale, cost, and complexity determine the choice.',
+    sections:[
+      { id:'s-deploy', title:'Deployment Platforms', desc:'Understand tradeoffs between each. Know when to use what.',
+        type:'tools', items:[
+          {id:'l10-docker',    name:'Docker',          desc:'containerize everything — baseline requirement'},
+          {id:'l10-k8s',       name:'Kubernetes',      desc:'production orchestration at scale, GPU scheduling'},
+          {id:'l10-azure',     name:'Azure',           desc:'AKS, Azure ML, Container Apps, Azure AI Studio'},
+          {id:'l10-aws',       name:'AWS',             desc:'ECS, EKS, Lambda, App Runner, SageMaker'},
+          {id:'l10-vercel',    name:'Vercel',          desc:'frontend + serverless functions, edge network'},
+          {id:'l10-railway',   name:'Railway',         desc:'fast deploys, good DX for early-stage services'},
+          {id:'l10-cloudrun',  name:'Cloud Run (GCP)', desc:'serverless containers, scale to zero'},
+          {id:'l10-do',        name:'DigitalOcean',    desc:'App Platform, managed K8s, affordable scale'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l11', num:11, color:'#6C3483',
+    title:'AI Evaluation',
+    subtitle:'HUGE TOPIC',
+    desc:'Huge topic. "Looks good to me" is not evaluation. Build systematic, automated eval pipelines that gate every deployment.',
+    sections:[
+      { id:'s-eval-tools', title:'Evaluation Frameworks', type:'tools', items:[
+          {id:'l11-ragas', name:'Ragas',     desc:'RAG-specific metrics (faithfulness, answer relevancy, context precision)'},
+          {id:'l11-deep',  name:'DeepEval',  desc:'unit testing framework for LLM applications'},
+          {id:'l11-pfoo',  name:'Promptfoo', desc:'prompt testing, red-teaming, CI/CD integration'},
+        ]
+      },
+      { id:'s-eval-methods', title:'Evaluation Methods & Concepts', desc:'Know the theory, not just the tools.',
+        type:'topics', items:[
+          {id:'l11-ab',      t:'A/B testing (traffic splitting, statistical significance, minimum detectable effect)'},
+          {id:'l11-offline', t:'Offline evaluation (held-out sets, automated scoring, eval datasets)'},
+          {id:'l11-human',   t:'Human evaluation (annotation guidelines, IRR, preference studies)'},
+          {id:'l11-bench',   t:'Benchmarking (MMLU, HumanEval, custom domain benchmarks, contamination)'},
+          {id:'l11-judge',   t:'LLM-as-judge (G-Eval, pairwise comparison, judge bias mitigation)'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l12', num:12, color:'#1A5276',
+    title:'Open Source Models',
+    subtitle:'RUN & SERVE LOCALLY',
+    desc:'Run models locally. Understand the full serving stack. This is increasingly required for privacy-sensitive deployments.',
+    sections:[
+      { id:'s-models', title:'Models to Know', desc:'Understand each model family\'s strengths and use cases.',
+        type:'tools', items:[
+          {id:'l12-llama',     name:'Llama (Meta)',   desc:'most popular family, tool use, instruction variants'},
+          {id:'l12-qwen',      name:'Qwen (Alibaba)', desc:'strong multilingual, coding, long context'},
+          {id:'l12-mistral',   name:'Mistral',        desc:'efficient, fast, good instruction following, MoE (Mixtral)'},
+          {id:'l12-deepseek',  name:'DeepSeek',       desc:'strong reasoning (R1), MoE architecture, open weights'},
+          {id:'l12-gemma',     name:'Gemma (Google)', desc:'lightweight, mobile-friendly, strong at coding'},
+        ]
+      },
+      { id:'s-serving', title:'Serving Tools', desc:'Know the tradeoffs between each serving solution.',
+        type:'tools', items:[
+          {id:'l12-gguf',    name:'GGUF + llama.cpp',      desc:'CPU/GPU inference, quantized, broad hardware support'},
+          {id:'l12-vllm',    name:'vLLM',                  desc:'PagedAttention, continuous batching, production default'},
+          {id:'l12-ollama',  name:'Ollama',                desc:'simple local model runner, REST API, model library'},
+          {id:'l12-sglang',  name:'SGLang',                desc:'structured generation, RadixAttention, fast prefix caching'},
+          {id:'l12-trt',     name:'TensorRT-LLM (basics)', desc:'NVIDIA GPU optimization, tensor parallelism'},
+        ]
+      },
+      { id:'s-finetune', title:'Fine-tuning Techniques', desc:'Know when and how to fine-tune vs. prompt engineer.',
+        type:'topics', items:[
+          {id:'l12-quant',  t:'Quantization (GPTQ, AWQ, GGUF, INT4/INT8 — tradeoffs)'},
+          {id:'l12-lora',   t:'LoRA — Low-Rank Adaptation (rank, alpha, target modules)'},
+          {id:'l12-qlora',  t:'QLoRA — quantized LoRA fine-tuning (NF4, double quantization)'},
+          {id:'l12-sft',    t:'SFT — Supervised Fine-Tuning (dataset format, chat templates)'},
+          {id:'l12-dpo',    t:'DPO — Direct Preference Optimization (preference pairs, beta)'},
+          {id:'l12-peft',   t:'HuggingFace PEFT & TRL library (training loop, merge & unload)'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l13', num:13, color:'#4A7C59',
+    title:'MLOps',
+    subtitle:'MODEL LIFECYCLE MANAGEMENT',
+    desc:'Move ML experiments from notebooks into reproducible, tracked, versioned, deployable systems.',
+    sections:[
+      { id:'s-mlops-tools', title:'MLOps Tools', type:'tools', items:[
+          {id:'l13-mlflow',   name:'MLflow',    desc:'experiment tracking, model registry, serving, projects'},
+          {id:'l13-dvc',      name:'DVC',       desc:'data & model versioning with Git, pipelines, metrics'},
+          {id:'l13-kubeflow', name:'Kubeflow',  desc:'ML workflows on Kubernetes, Katib hyperparameter tuning'},
+        ]
+      },
+      { id:'s-mlops-concepts', title:'Core MLOps Concepts', desc:'These are interview topics — understand them conceptually.',
+        type:'topics', items:[
+          {id:'l13-reg',     t:'Model Registry (versioning, staging, production promotion)'},
+          {id:'l13-feat',    t:'Feature Store concepts (point-in-time correctness, offline/online split)'},
+          {id:'l13-exp',     t:'Experiment Tracking (params, metrics, artifacts, comparison)'},
+          {id:'l13-cd4ml',   t:'CD4ML — Continuous Delivery for Machine Learning'},
+          {id:'l13-monitor', t:'Model monitoring & drift detection (data drift, concept drift, PSI)'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l14', num:14, color:'#566573',
+    title:'Linux',
+    subtitle:'VERY IMPORTANT',
+    desc:'You will SSH into servers, debug running containers, and automate tasks. Linux is not optional.',
+    sections:[
+      { id:'s-linux', title:'Linux Commands & Concepts', desc:'Practice these daily on a real terminal.',
+        type:'topics', items:[
+          {id:'l14-grep',    t:'grep (regex patterns, -r recursive, -P Perl regex, context lines)'},
+          {id:'l14-awk',     t:'awk (field processing, patterns, actions, BEGIN/END blocks)'},
+          {id:'l14-sed',     t:'sed (stream editing, substitutions, in-place editing, ranges)'},
+          {id:'l14-systemctl',t:'systemctl (services, enable/disable, status, journalctl logs)'},
+          {id:'l14-ssh',     t:'ssh (key-based auth, config file, port forwarding, jump hosts)'},
+          {id:'l14-tmux',    t:'tmux (sessions, windows, panes, attach/detach, copy mode)'},
+          {id:'l14-cron',    t:'cron (crontab syntax, scheduling, logging, @reboot/@daily)'},
+          {id:'l14-perm',    t:'Permissions (chmod, chown, umask, SUID/SGID, sudo visudo)'},
+          {id:'l14-net',     t:'Networking (netstat, ss, curl, wget, dig, nmap, iptables basics)'},
+          {id:'l14-proc',    t:'Process management (ps, top, htop, kill, nice, nohup, jobs)'},
+        ]
+      }
+    ]
+  },
+  {
+    id:'l15', num:15, color:'#E67E22',
+    title:'Git (Expert)',
+    subtitle:'EXPERT LEVEL',
+    desc:'Expert-level Git. These commands separate beginners from seniors in code reviews and team collaboration.',
+    sections:[
+      { id:'s-git', title:'Advanced Git Concepts', desc:'Practice these on real repos, not toy examples.',
+        type:'topics', items:[
+          {id:'l15-rebase',    t:'Rebase (interactive, squash, fixup, autosquash, onto)'},
+          {id:'l15-cherry',    t:'Cherry Pick (single commits, ranges, conflict resolution)'},
+          {id:'l15-bisect',    t:'Bisect (binary search for bug-introducing commit, automation)'},
+          {id:'l15-hooks',     t:'Hooks (pre-commit, commit-msg, pre-push, husky setup)'},
+          {id:'l15-sub',       t:'Submodules (add, update, init, recursive clone)'},
+          {id:'l15-stash',     t:'Stash (list, apply, pop, branch, partial stash with -p)'},
+          {id:'l15-reflog',    t:'Reflog (recovering lost commits, undoing bad rebases)'},
+          {id:'l15-worktree',  t:'Worktrees (multiple branches checked out simultaneously)'},
+        ]
+      }
+    ]
+  }
+];
+
+// ================================================================
+// STATE
+// ================================================================
+const SK = 'ai-tracker-v2';
+let S = { topics:{}, tools:{}, dsa:{}, resources:{} };
+
+function loadState() {
+  try { const r=localStorage.getItem(SK); if(r) S=Object.assign({topics:{},tools:{},dsa:{},resources:{}},JSON.parse(r)); } catch(e){}
+}
+function saveState() { localStorage.setItem(SK,JSON.stringify(S)); }
+
+// ================================================================
+// NAVIGATION
+// ================================================================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('pg-active'));
+  document.querySelectorAll('.nav-item[data-page]').forEach(i=>i.classList.remove('active'));
+  document.getElementById('pg-'+id).classList.add('pg-active');
+  const ni=document.querySelector(`.nav-item[data-page="${id}"]`);
+  if(ni) ni.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ================================================================
+// INTERACTIONS
+// ================================================================
+const TI = ['', '–', '✓']; // custom CSS handles visual; these are inner text chars
+const CL = ['Not Started','Learning','Confident'];
+
+const TITLES=['Click to mark In Progress','Click to mark Done','Click to reset'];
+function cycleTopic(btn) {
+  const id=btn.dataset.id;
+  const next=((S.topics[id]||0)+1)%3;
+  S.topics[id]=next; saveState();
+  btn.textContent=TI[next]; btn.dataset.st=next;
+  btn.title=TITLES[next];
+  const tx=btn.nextElementSibling;
+  if(tx) tx.className='topic-text'+(next===1?' ts1':next===2?' ts2':'');
+  updateAll();
+}
+
+function cycleConf(btn) {
+  const wrap=btn.closest('[data-tid]');
+  const id=wrap.dataset.tid;
+  if(!S.tools[id]) S.tools[id]={conf:0,notes:''};
+  const next=(S.tools[id].conf+1)%3;
+  S.tools[id].conf=next; saveState();
+  btn.textContent=CL[next]; btn.dataset.conf=next;
+  updateAll();
+}
+
+function toggleNotes(btn) {
+  const wrap=btn.closest('[data-tid]');
+  const nw=wrap.querySelector('.tool-notes-wrap');
+  const on=nw.style.display==='block';
+  nw.style.display=on?'none':'block';
+  btn.classList.toggle('nt-on',!on);
+  btn.textContent=on?'📝':'✏️';
+}
+
+function saveNote(area) {
+  const wrap=area.closest('[data-tid]');
+  const id=wrap.dataset.tid;
+  if(!S.tools[id]) S.tools[id]={conf:0,notes:''};
+  S.tools[id].notes=area.value; saveState();
+}
+
+function updateDSAInput(inp) {
+  const id=inp.dataset.id;
+  const val=Math.max(0,parseInt(inp.value)||0);
+  S.dsa[id]=val; inp.value=val; saveState();
+  const target=LEVELS[0].sections.find(s=>s.type==='dsa')?.patterns.find(p=>p.id===id)?.target||10;
+  const bar=document.querySelector(`[data-dfill="${id}"]`);
+  if(bar) bar.style.width=Math.min(100,(val/target)*100)+'%';
+  const total=Object.values(S.dsa).reduce((a,v)=>a+v,0);
+  const el=document.getElementById('dsaTotalVal');
+  if(el) el.textContent=total;
+  const note=document.getElementById('dsaNote');
+  if(note) note.textContent=total>=270?'🎯 Target reached! (270+)':total>=150?`🔥 Great progress! (${total}/270)`:`Target: 270 problems`;
+  updateAll();
+}
+
+function toggleResource(btn) {
+  const id=btn.dataset.id;
+  const done=!btn.classList.contains('rb-done');
+  S.resources[id]=done; saveState();
+  btn.classList.toggle('rb-done',done);
+  btn.textContent=done?'Read ✓':'Mark Read';
+  updateAll();
+}
+
+// ================================================================
+// EXPORT / IMPORT
+// ================================================================
+function exportData() {
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='ai-tracker-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+}
+function openImport(){ document.getElementById('importDialog').classList.add('dl-open'); }
+function closeImport(){ document.getElementById('importDialog').classList.remove('dl-open'); document.getElementById('importTa').value=''; }
+function doImport() {
+  try {
+    const parsed=JSON.parse(document.getElementById('importTa').value.trim());
+    S=Object.assign({topics:{},tools:{},dsa:{},resources:{}},parsed);
+    saveState(); closeImport(); location.reload();
+  } catch(e){ alert('Invalid JSON. Paste the exact exported file content.'); }
+}
+
+// ================================================================
+// COMPUTE LEVEL STATS
+// ================================================================
+function getLevelStats(level) {
+  let total=0, done=0;
+  level.sections.forEach(sec=>{
+    if(sec.type==='topics'){
+      total+=sec.items.length;
+      done+=sec.items.filter(t=>(S.topics[t.id]||0)===2).length;
+    } else if(sec.type==='tools'){
+      total+=sec.items.length;
+      done+=sec.items.filter(t=>(S.tools[t.id]?.conf||0)===2).length;
+    } else if(sec.type==='resources'){
+      total+=sec.items.length;
+      done+=sec.items.filter(r=>S.resources[r.id]||false).length;
+    } else if(sec.type==='dsa'){
+      // DSA counts as a single "done" item if any progress, else counts patterns
+      sec.patterns.forEach(p=>{
+        total+=1;
+        const val=S.dsa[p.id]||0;
+        if(val>=p.target) done+=1;
+      });
+    }
+  });
+  return { total, done, pct: total?Math.round((done/total)*100):0 };
+}
+
+// ================================================================
+// UPDATE DASHBOARD
+// ================================================================
+function updateAll() {
+  let allTotal=0, allDone=0;
+  const dsaTotal=Object.values(S.dsa).reduce((a,v)=>a+v,0);
+  const confTools=LEVELS.flatMap(l=>l.sections.filter(s=>s.type==='tools').flatMap(s=>s.items))
+    .filter(t=>(S.tools[t.id]?.conf||0)===2).length;
+  const topicsDone=Object.values(S.topics).filter(v=>v===2).length;
+  const resRead=Object.values(S.resources).filter(v=>v===true).length;
+
+  LEVELS.forEach(level=>{
+    const {total,done,pct}=getLevelStats(level);
+    allTotal+=total; allDone+=done;
+    // Update nav dot
+    const nd=document.getElementById('nd-'+level.id);
+    if(nd){nd.classList.toggle('nd-active',pct>0&&pct<100);nd.classList.toggle('nd-done',pct===100);}
+    // Update level card on dashboard
+    const lcFill=document.getElementById('lcf-'+level.id);
+    const lcCount=document.getElementById('lcc-'+level.id);
+    if(lcFill) lcFill.style.width=pct+'%';
+    if(lcCount) lcCount.textContent=done+'/'+total+' complete';
+    // Update level page header progress
+    const lpf=document.getElementById('lpf-'+level.id);
+    const lpt=document.getElementById('lpt-'+level.id);
+    if(lpf) lpf.style.width=pct+'%';
+    if(lpt) lpt.textContent=done+'/'+total+' complete ('+pct+'%)';
+  });
+
+  // Overall ring (r=40, circ=251.33)
+  const pct=allTotal?Math.round((allDone/allTotal)*100):0;
+  const ring=document.getElementById('ringFill');
+  if(ring) ring.style.strokeDashoffset=(251.33-(251.33*pct/100)).toFixed(2);
+  const rp=document.getElementById('ringPct');
+  if(rp) rp.textContent=pct+'%';
+
+  const g=id=>document.getElementById(id);
+  if(g('st-topics')) g('st-topics').textContent=topicsDone;
+  if(g('st-tools')) g('st-tools').textContent=confTools;
+  if(g('st-dsa')) g('st-dsa').textContent=dsaTotal;
+  if(g('st-res')) g('st-res').textContent=resRead;
+
+  const on=g('overallNote');
+  if(on) on.textContent=allDone+' of '+allTotal+' items complete across all 15 levels.';
+  const oln=g('overallLevelNote');
+  if(oln){
+    const firstIncomplete=LEVELS.find(l=>getLevelStats(l).pct<100);
+    oln.textContent=firstIncomplete?`Currently working on: Level ${firstIncomplete.num.toString().padStart(2,'0')} — ${firstIncomplete.title}.`:'All 15 levels complete — you\'re interview ready! 🎯';
+  }
+}
+
+// ================================================================
+// RENDER SECTION BODY
+// ================================================================
+function renderSectionBody(sec) {
+  if(sec.type==='topics') {
+    const items=sec.items.map(({id,t})=>{
+      const st=S.topics[id]||0;
+      const tc=st===1?' ts1':st===2?' ts2':'';
+      const tipIdx=(st+1)%3; // what the NEXT click will do
+      const tips=['Click to mark In Progress','Click to mark Done','Click to reset'];
+      return `<div class="topic-item">
+        <button class="topic-btn" data-id="${id}" data-st="${st}" onclick="cycleTopic(this)" title="${tips[tipIdx]}">${TI[st]}</button>
+        <span class="topic-text${tc}">${t}</span>
+      </div>`;
+    }).join('');
+    return `<div class="topics-grid">${items}</div>`;
+  }
+  if(sec.type==='tools') {
+    const items=sec.items.map(tool=>{
+      const ts=S.tools[tool.id]||{conf:0,notes:''};
+      const ci=ts.conf||0;
+      const hn=!!ts.notes;
+      return `<div class="tool-ms" data-tid="${tool.id}">
+        <div class="tool-ms-row">
+          <span class="tool-ms-name">${tool.name}${tool.have?'<span class="have-tag">✓ have</span>':''}</span>
+          <span class="tool-ms-desc">${tool.desc}</span>
+          <button class="conf-btn" data-conf="${ci}" onclick="cycleConf(this)">${CL[ci]}</button>
+          <button class="notes-tog${hn?' nt-on':''}" onclick="toggleNotes(this)" title="Notes">${hn?'✏️':'📝'}</button>
+        </div>
+        <div class="tool-notes-wrap" style="display:${hn?'block':'none'};">
+          <textarea class="tool-notes-area" placeholder="Notes, links, commands..." oninput="saveNote(this)">${(ts.notes||'').replace(/</g,'&lt;')}</textarea>
+        </div>
+      </div>`;
+    }).join('');
+    return items;
+  }
+  if(sec.type==='dsa') {
+    const total=Object.values(S.dsa).reduce((a,v)=>a+v,0);
+    const target=sec.patterns.reduce((a,p)=>a+p.target,0);
+    const pats=sec.patterns.map(p=>{
+      const val=S.dsa[p.id]||0;
+      const pct=Math.min(100,Math.round((val/p.target)*100));
+      return `<div class="dsa-row">
+        <span class="dsa-pat-name">${p.name}</span>
+        <input type="number" class="dsa-inp" min="0" max="999" value="${val}" data-id="${p.id}" oninput="updateDSAInput(this)">
+        <div class="dsa-mini-bar"><div class="dsa-mini-fill" data-dfill="${p.id}" style="width:${pct}%"></div></div>
+        <span class="dsa-target-lbl">/${p.target}</span>
+      </div>`;
+    }).join('');
+    return `<div class="dsa-total-row">
+      <div><div class="dsa-big" id="dsaTotalVal">${total}</div></div>
+      <div class="dsa-big-info">Total Solved<br><span class="dsa-target" id="dsaNote">${total>=target?'🎯 Target reached!':total>=150?`🔥 Great progress! (${total}/${target})`:`Target: ${target} problems`}</span></div>
+    </div>
+    <div class="dsa-patterns">${pats}</div>`;
+  }
+  if(sec.type==='resources') {
+    const items=sec.items.map(r=>{
+      const done=S.resources[r.id]||false;
+      return `<div class="res-item">
+        <div class="res-main">
+          <div class="res-name">${r.name}</div>
+          ${r.detail?`<div class="res-detail">${r.detail}</div>`:''}
+        </div>
+        <button class="read-btn${done?' rb-done':''}" data-id="${r.id}" onclick="toggleResource(this)">${done?'Read ✓':'Mark Read'}</button>
+      </div>`;
+    }).join('');
+    return items;
+  }
+  return '';
+}
+
+// ================================================================
+// RENDER LEVEL PAGE
+// ================================================================
+function renderLevelPage(level) {
+  const el=document.getElementById('pg-'+level.id);
+  if(!el) return;
+  const {total,done,pct}=getLevelStats(level);
+  const lNum=level.num;
+  const prevL=lNum>1?`l${lNum-1}`:null;
+  const nextL=lNum<15?`l${lNum+1}`:null;
+
+  const sectionsHTML=level.sections.map(sec=>`
+    <div class="sec-card">
+      <div class="sc-head">
+        <div class="sc-title">${sec.title}</div>
+        ${sec.desc?`<div class="sc-desc">${sec.desc}</div>`:''}
+      </div>
+      <div class="sc-body">${renderSectionBody(sec)}</div>
+    </div>`).join('');
+
+  el.innerHTML=`<div class="wrap">
+    <div class="level-page-wrap">
+      <div class="level-header" style="--lh-color:${level.color}">
+        <div class="lh-breadcrumb">
+          <button class="back-btn" onclick="showPage('home')">← All Levels</button>
+          <span class="bc-sep">/</span>
+          <span class="bc-cur">Level ${String(lNum).padStart(2,'0')}</span>
+        </div>
+        <div class="lh-tag">
+          <span class="lvl-badge" style="background:${level.color}20;color:${level.color};font-family:var(--mono);font-size:10px;letter-spacing:.08em;">LEVEL ${String(lNum).padStart(2,'0')}</span>
+          ${level.subtitle}
+        </div>
+        <h2 class="lh-title">${level.title}</h2>
+        <p class="lh-desc">${level.desc}</p>
+        <div class="lh-prog-row">
+          <div class="lh-prog-bar"><div class="lh-prog-fill" id="lpf-${level.id}" style="width:${pct}%"></div></div>
+          <span class="lh-prog-text" id="lpt-${level.id}">${done}/${total} complete (${pct}%)</span>
+        </div>
+        <div class="lh-nav-row">
+          ${prevL?`<button class="lh-nav-btn" onclick="showPage('${prevL}')">← Level ${String(lNum-1).padStart(2,'0')}</button>`:''}
+          ${nextL?`<button class="lh-nav-btn" onclick="showPage('${nextL}')">Level ${String(lNum+1).padStart(2,'0')} →</button>`:''}
+        </div>
+      </div>
+      <div class="level-sections">${sectionsHTML}</div>
+      <footer>Level ${String(lNum).padStart(2,'0')} — ${level.title} · Click ⬜ to cycle topic status · All progress auto-saved</footer>
+    </div>
+  </div>`;
+}
+
+// ================================================================
+// RENDER HOME DASHBOARD CARDS
+// ================================================================
+function renderHome() {
+  const grid=document.getElementById('levelsGrid');
+  if(!grid) return;
+  grid.innerHTML=LEVELS.map(level=>{
+    const {total,done,pct}=getLevelStats(level);
+    return `<div class="level-card" onclick="showPage('${level.id}')" style="--lc:${level.color}">
+      <div class="lc-num">LEVEL ${String(level.num).padStart(2,'0')}</div>
+      <div class="lc-title">${level.title}</div>
+      <div class="lc-sub">${level.subtitle}</div>
+      <div class="lc-bar"><div class="lc-fill" id="lcf-${level.id}" style="width:${pct}%"></div></div>
+      <div class="lc-count" id="lcc-${level.id}">${done}/${total} complete</div>
+    </div>`;
+  }).join('');
+}
+
+// ================================================================
+// INIT
+// ================================================================
+function init() {
+  loadState();
+  renderHome();
+  LEVELS.forEach(l=>renderLevelPage(l));
+  updateAll();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
