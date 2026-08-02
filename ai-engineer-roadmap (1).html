@@ -284,6 +284,91 @@
   .dialog-acts{display:flex;gap:10px;justify-content:flex-end;}
   .btn-pri{font-family:var(--mono);font-size:11px;padding:8px 18px;background:var(--ink);color:#fff;border:none;border-radius:4px;}
   .btn-sec{font-family:var(--mono);font-size:11px;padding:8px 18px;background:var(--paper2);color:var(--ink);border:1px solid var(--line);border-radius:4px;}
+  /* ===== SEARCH MODAL ===== */
+  .search-overlay{display:none;position:fixed;inset:0;background:rgba(21,34,56,.65);z-index:200;align-items:flex-start;justify-content:center;padding-top:12vh;}
+  .search-overlay.s-open{display:flex;}
+  .search-box{background:var(--white);border-radius:10px;width:92%;max-width:580px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;}
+  .search-input-wrap{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);}
+  .search-input-wrap kbd{font-family:var(--mono);font-size:9px;color:var(--ink-faint);background:var(--paper2);padding:2px 6px;border-radius:3px;border:1px solid var(--line);}
+  .search-input{flex:1;border:none;outline:none;font-size:15px;font-family:var(--sans);background:transparent;color:var(--ink);}
+  .search-input::placeholder{color:var(--ink-faint);}
+  .search-results{max-height:360px;overflow-y:auto;padding:6px 0;}
+  .search-result{display:flex;align-items:center;gap:10px;padding:10px 18px;cursor:pointer;transition:background .12s;}
+  .search-result:hover,.search-result.sr-active{background:var(--paper2);}
+  .search-result .sr-icon{font-size:14px;flex-shrink:0;width:22px;text-align:center;}
+  .search-result .sr-text{flex:1;min-width:0;}
+  .search-result .sr-name{font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .search-result .sr-ctx{font-family:var(--mono);font-size:9.5px;color:var(--ink-faint);margin-top:1px;}
+  .search-empty{padding:28px 18px;text-align:center;color:var(--ink-faint);font-size:13px;}
+
+  /* ===== FILTER BAR ===== */
+  .filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--paper2);}
+  .filter-btn{font-family:var(--mono);font-size:10px;padding:4px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink-soft);cursor:pointer;transition:all .18s;}
+  .filter-btn:hover{border-color:var(--ink-soft);color:var(--ink);}
+  .filter-btn.fb-active{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .topic-item-wrap.filter-hidden{display:none !important;}
+
+  /* ===== STREAK HEATMAP (LEETCODE STYLE) ===== */
+  .streak-card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:24px;}
+  .streak-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+  .streak-title{font-family:var(--display);font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;}
+  .streak-stat{font-family:var(--mono);font-size:11px;color:var(--ink-faint);display:flex;align-items:center;gap:12px;}
+  .streak-stat strong{color:var(--accent);font-size:16px;}
+  .heatmap-outer{display:flex;gap:10px;align-items:flex-start;width:100%;overflow-x:auto;}
+  .heatmap-day-labels{display:flex;flex-direction:column;justify-content:space-between;height:114px;padding-top:18px;font-family:var(--mono);font-size:9px;color:var(--ink-faint);flex-shrink:0;user-select:none;}
+  .heatmap-main{flex:1;min-width:680px;width:100%;}
+  .heatmap-months{display:grid;grid-template-columns:repeat(52, 1fr);font-family:var(--mono);font-size:9px;color:var(--ink-faint);margin-bottom:4px;height:14px;user-select:none;}
+  .heatmap-grid{display:grid;grid-template-rows:repeat(7, 1fr);grid-template-columns:repeat(52, 1fr);gap:3px;width:100%;}
+  .hm-cell{width:100%;aspect-ratio:1;border-radius:2.5px;background:var(--paper3);border:1px solid var(--line);transition:all .18s;cursor:pointer;}
+  body.dark-mode .hm-cell{background:#182032;border-color:#26324D;}
+  .hm-cell:hover{transform:scale(1.25);z-index:5;}
+  .hm-cell.hm-today{border:2px solid var(--accent) !important;box-shadow:0 0 8px var(--accent-soft);}
+  .hm-cell.hm-1{background:#86EFAC;border-color:#4ADE80;}
+  .hm-cell.hm-2{background:#4ADE80;border-color:#22C55E;}
+  .hm-cell.hm-3{background:#22C55E;border-color:#16A34A;}
+  .hm-cell.hm-4{background:#15803D;border-color:#166534;}
+  body.dark-mode .hm-cell.hm-1{background:#064E3B;border-color:#047857;}
+  body.dark-mode .hm-cell.hm-2{background:#047857;border-color:#10B981;}
+  body.dark-mode .hm-cell.hm-3{background:#10B981;border-color:#34D399;}
+  body.dark-mode .hm-cell.hm-4{background:#34D399;border-color:#6EE7B7;}
+  .hm-legend{display:flex;align-items:center;gap:4px;margin-top:12px;justify-content:flex-end;}
+  .hm-legend-label{font-family:var(--mono);font-size:9px;color:var(--ink-faint);}
+
+  /* ===== WEEKLY GOAL ===== */
+  .goal-card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:24px;}
+  .goal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+  .goal-title{font-family:var(--display);font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;}
+  .goal-input-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .goal-input{width:60px;font-family:var(--mono);font-size:14px;text-align:center;border:1px solid var(--line);border-radius:4px;padding:4px 6px;background:var(--paper);color:var(--ink);}
+  .goal-input:focus{outline:1px solid var(--accent2);background:var(--white);}
+  .goal-prog-wrap{margin-top:8px;}
+  .goal-bar{height:10px;background:var(--paper2);border-radius:5px;overflow:hidden;}
+  .goal-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s;}
+  .goal-text{font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-top:6px;}
+
+  /* ===== BACKUP INDICATOR ===== */
+  .backup-indicator{font-family:var(--mono);font-size:8.5px;color:#65759A;display:flex;align-items:center;gap:5px;margin-top:4px;}
+  .backup-dot{width:5px;height:5px;border-radius:50%;}
+  .backup-dot.bd-ok{background:var(--accent2);}
+  .backup-dot.bd-warn{background:var(--accent);}
+
+  /* ===== PROJECTS & ESTIMATED TIME ===== */
+  .est-badge{font-family:var(--mono);font-size:9.5px;padding:2px 7px;border-radius:3px;background:var(--paper2);color:var(--ink-soft);border:1px solid var(--line);display:inline-flex;align-items:center;gap:4px;}
+  .project-card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:18px;}
+  .project-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap;}
+  .project-name{font-family:var(--display);font-weight:700;font-size:16px;}
+  .project-tag{font-family:var(--mono);font-size:9px;padding:2px 8px;border-radius:3px;background:var(--accent-soft);color:var(--accent);font-weight:600;}
+  .proj-inp{width:100%;font-family:var(--mono);font-size:11px;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);margin-top:6px;}
+  .proj-inp:focus{outline:1px solid var(--accent2);background:var(--white);}
+
+  /* ===== PRINT REPORT ===== */
+  @media print {
+    nav.sidenav, .nav-foot, .filter-bar, .search-overlay, button, .back-btn { display:none !important; }
+    .site { margin-left:0 !important; }
+    .wrap { max-width:100% !important; padding:0 !important; }
+    body { background:#fff !important; color:#000 !important; }
+    .sec-card, .level-card, .streak-card, .goal-card { break-inside:avoid; border:1px solid #ccc !important; }
+  }
 </style>
 </head>
 <body>
@@ -293,6 +378,7 @@
   <div class="nav-brand"><span class="dot"></span>AI TRACKER <button onclick="toggleDarkMode()" style="margin-left:auto; background:none; border:none; color:inherit; font-size:14px; cursor:pointer;" id="themeBtn">🌙</button></div>
   <a class="nav-item active" data-page="home" onclick="showPage('home')"><span class="n">◎</span>Dashboard</a>
   <a class="nav-item" data-page="leetcode" onclick="showPage('leetcode')"><span class="n">⚡</span>LeetCode &amp; DSA</a>
+  <a class="nav-item" data-page="projects" onclick="showPage('projects')"><span class="n">📂</span>Portfolio Projects</a>
   <div class="nav-divider"></div>
   <a class="nav-item" data-page="l1" onclick="showPage('l1')"><span class="n">01</span>Software Eng<span class="nav-dot" id="nd-l1"></span></a>
   <a class="nav-item" data-page="l2" onclick="showPage('l2')"><span class="n">02</span>AI Fundamentals<span class="nav-dot" id="nd-l2"></span></a>
@@ -310,9 +396,12 @@
   <a class="nav-item" data-page="l14" onclick="showPage('l14')"><span class="n">14</span>Linux<span class="nav-dot" id="nd-l14"></span></a>
   <a class="nav-item" data-page="l15" onclick="showPage('l15')"><span class="n">15</span>Git Expert<span class="nav-dot" id="nd-l15"></span></a>
   <div class="nav-foot">
-    <div class="nav-foot-note">15 LEVELS · AI ENGINEER TRACK</div>
+    <button class="nav-btn" onclick="openSearch()" style="display:flex;align-items:center;gap:6px;justify-content:center;">🔍 Search <kbd style="font-size:8px;background:#2A3958;padding:1px 5px;border-radius:2px;color:#65759A;">Ctrl+K</kbd></button>
+    <button class="nav-btn" onclick="openReport()">🖨️ Print Report</button>
     <button class="nav-btn" onclick="exportData()">↓ Export Progress</button>
     <button class="nav-btn" onclick="openImport()">↑ Import Progress</button>
+    <div class="nav-foot-note">15 LEVELS · AI ENGINEER TRACK</div>
+    <div class="backup-indicator" id="backupIndicator"><span class="backup-dot bd-ok"></span>Auto-backup: ready</div>
   </div>
 </nav>
 
@@ -350,10 +439,58 @@
         </div>
       </div>
 
+      <!-- Streak Tracker -->
+      <div class="streak-card" id="streakCard">
+        <div class="streak-header">
+          <div class="streak-title">🔥 Daily Study Streak &amp; Activity Board</div>
+          <div class="streak-stat">
+            <span>Current: <strong id="streakCurrent">0</strong> days</span>
+            <span>Longest: <strong id="streakLongest">0</strong> days</span>
+          </div>
+        </div>
+        <div class="heatmap-outer">
+          <div class="heatmap-day-labels">
+            <span>Mon</span>
+            <span>Wed</span>
+            <span>Fri</span>
+          </div>
+          <div class="heatmap-main">
+            <div class="heatmap-months" id="heatmapMonths"></div>
+            <div class="heatmap-grid" id="heatmapGrid"></div>
+          </div>
+        </div>
+        <div class="hm-legend">
+          <span class="hm-legend-label">Less</span>
+          <div class="hm-cell" style="width:12px;height:12px;"></div>
+          <div class="hm-cell hm-1" style="width:12px;height:12px;"></div>
+          <div class="hm-cell hm-2" style="width:12px;height:12px;"></div>
+          <div class="hm-cell hm-3" style="width:12px;height:12px;"></div>
+          <div class="hm-cell hm-4" style="width:12px;height:12px;"></div>
+          <span class="hm-legend-label">More</span>
+        </div>
+      </div>
+
+      <!-- Weekly Goal -->
+      <div class="goal-card" id="goalCard">
+        <div class="goal-header">
+          <div class="goal-title">🎯 Weekly Target</div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--ink-faint);" id="goalWeekLabel">Week of ...</div>
+        </div>
+        <div class="goal-input-row">
+          <span style="font-size:13px;color:var(--ink-soft);">Complete</span>
+          <input type="number" class="goal-input" id="goalInput" min="1" max="100" value="10" oninput="saveWeeklyGoal(this.value)">
+          <span style="font-size:13px;color:var(--ink-soft);">topics this week</span>
+        </div>
+        <div class="goal-prog-wrap">
+          <div class="goal-bar"><div class="goal-fill" id="goalFill" style="width:0%"></div></div>
+          <div class="goal-text" id="goalText">0 / 10 topics completed this week</div>
+        </div>
+      </div>
+
       <!-- Today's Focus Widget -->
       <div class="focus-card" id="focusCard" style="display:none; background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; margin-bottom:28px;">
         <h3 style="font-family:var(--display); font-size:16px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
-          <span>🎯</span> Today's Focus <span style="font-size:11px; font-weight:normal; color:var(--ink-soft);">(Choose up to 3 topics from individual levels to focus on)</span>
+          <span>📌</span> Today's Focus <span style="font-size:11px; font-weight:normal; color:var(--ink-soft);">(Choose up to 3 topics from individual levels to focus on)</span>
         </h3>
         <div id="focusList" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
@@ -366,6 +503,7 @@
 
   <!-- LEVEL PAGES (filled by JS) -->
   <div class="page" id="pg-leetcode"></div>
+  <div class="page" id="pg-projects"></div>
   <div class="page" id="pg-l1"></div>
   <div class="page" id="pg-l2"></div>
   <div class="page" id="pg-l3"></div>
@@ -390,8 +528,35 @@
     <textarea class="import-ta" id="importTa" placeholder='{"topics":{},"tools":{},...}'></textarea>
     <div class="dialog-acts">
       <button class="btn-sec" onclick="closeImport()">Cancel</button>
-      <button class="btn-pri" onclick="doImport()">Import & Restore</button>
+      <button class="btn-pri" onclick="doImport()">Import &amp; Restore</button>
     </div>
+  </div>
+</div>
+
+<!-- PRINT REPORT MODAL -->
+<div class="dialog-ov" id="reportDialog">
+  <div class="dialog-box" style="max-width:650px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+      <h3 style="margin-bottom:0;">🖨️ AI Readiness Progress Report</h3>
+      <button onclick="closeReport()" class="btn-sec" style="padding:2px 8px;">✕</button>
+    </div>
+    <div id="reportContent" style="max-height:420px;overflow-y:auto;margin-bottom:16px;"></div>
+    <div class="dialog-acts">
+      <button class="btn-sec" onclick="closeReport()">Close</button>
+      <button class="btn-pri" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH MODAL -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span style="font-size:16px;color:var(--ink-faint);">🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search topics, tools, resources across all levels..." autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="search-results" id="searchResults"></div>
   </div>
 </div>
 
@@ -401,7 +566,7 @@
 // ================================================================
 const LEVELS = [
   {
-    id:'l1', num:1, color:'#E0611C',
+    id:'l1', num:1, color:'#E0611C', estTime:'~3-4 weeks',
     title:'Excellent Software Engineer',
     subtitle:'MANDATORY FOUNDATION',
     desc:'Many AI engineers fail interviews because they are weak software engineers. Master this level before any other.',
@@ -868,17 +1033,32 @@ const LEVELS = [
 // STATE
 // ================================================================
 const SK = 'ai-tracker-v2';
-let S = { topics:{}, tools:{}, dsa:{}, resources:{}, topicNotes:{}, focusList:[], darkMode:false, leetcodeUsername:'', leetcodeData:null, leetcodeQuestions:{}, customProblems:[] };
+let S = { topics:{}, tools:{}, dsa:{}, resources:{}, topicNotes:{}, focusList:[], darkMode:false, leetcodeUsername:'', leetcodeData:null, leetcodeQuestions:{}, customProblems:[], studyLog:{}, weeklyGoal:{target:10, weekStart:''}, lastBackup:null, projects:{} };
 
 function loadState() {
   try {
     const r=localStorage.getItem(SK);
     if(r) {
-      S=Object.assign({topics:{},tools:{},dsa:{},resources:{},topicNotes:{},focusList:[],darkMode:false,leetcodeUsername:'',leetcodeData:null,leetcodeQuestions:{},customProblems:[]},JSON.parse(r));
+      S=Object.assign({topics:{},tools:{},dsa:{},resources:{},topicNotes:{},focusList:[],darkMode:false,leetcodeUsername:'',leetcodeData:null,leetcodeQuestions:{},customProblems:[],studyLog:{},weeklyGoal:{target:10,weekStart:''},lastBackup:null,projects:{}},JSON.parse(r));
     }
   } catch(e){}
 }
-function saveState() { localStorage.setItem(SK,JSON.stringify(S)); }
+
+function recordUserAction() {
+  const today = new Date().toISOString().slice(0,10);
+  if (!S.studyLog) S.studyLog = {};
+  S.studyLog[today] = (S.studyLog[today] || 0) + 1;
+  saveState();
+}
+
+function saveState() {
+  // Direct save without inflating action counts
+  localStorage.setItem(SK,JSON.stringify(S));
+  autoBackupCheck();
+  updateBackupIndicator();
+  renderHeatmap();
+  renderWeeklyGoal();
+}
 
 // ================================================================
 // NAVIGATION
@@ -886,12 +1066,15 @@ function saveState() { localStorage.setItem(SK,JSON.stringify(S)); }
 function showPage(id) {
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('pg-active'));
   document.querySelectorAll('.nav-item[data-page]').forEach(i=>i.classList.remove('active'));
-  document.getElementById('pg-'+id).classList.add('pg-active');
+  const targetPg = document.getElementById('pg-'+id);
+  if (targetPg) targetPg.classList.add('pg-active');
   const ni=document.querySelector(`.nav-item[data-page="${id}"]`);
   if(ni) ni.classList.add('active');
   window.scrollTo(0,0);
   if (id === 'leetcode') {
     renderLeetCodePage();
+  } else if (id === 'projects') {
+    renderProjectsPage();
   }
 }
 
@@ -1721,7 +1904,8 @@ const TITLES=['Click to mark In Progress','Click to mark Done','Click to reset']
 function cycleTopic(btn) {
   const id=btn.dataset.id;
   const next=((S.topics[id]||0)+1)%3;
-  S.topics[id]=next; saveState();
+  S.topics[id]=next;
+  recordUserAction();
   btn.textContent=TI[next]; btn.dataset.st=next;
   btn.title=TITLES[next];
   const tx=btn.nextElementSibling;
@@ -1733,9 +1917,11 @@ function cycleConf(btn) {
   const wrap=btn.closest('[data-tid]');
   const id=wrap.dataset.tid;
   if(!S.tools[id]) S.tools[id]={conf:0,notes:''};
-  const next=(S.tools[id].conf+1)%3;
-  S.tools[id].conf=next; saveState();
-  btn.textContent=CL[next]; btn.dataset.conf=next;
+  const next=((S.tools[id].conf||0)+1)%3;
+  S.tools[id].conf=next;
+  recordUserAction();
+  btn.dataset.conf=next;
+  btn.textContent=CL[next];
   updateAll();
 }
 
@@ -1772,8 +1958,9 @@ function updateDSAInput(inp) {
 
 function toggleResource(btn) {
   const id=btn.dataset.id;
-  const done=!btn.classList.contains('rb-done');
-  S.resources[id]=done; saveState();
+  const done=!S.resources[id];
+  S.resources[id]=done;
+  recordUserAction();
   btn.classList.toggle('rb-done',done);
   btn.textContent=done?'Read ✓':'Mark Read';
   updateAll();
@@ -1904,7 +2091,15 @@ function renderSectionBody(sec) {
         </div>
       </div>`;
     }).join('');
-    return `<div class="topics-grid">${items}</div>`;
+
+    const secLevelId = sec.items[0]?.id.split('-')[0] || '';
+    return `<div class="filter-bar">
+      <button class="filter-btn fb-active" data-filter="all" onclick="applyFilter(this,'${secLevelId}')">All</button>
+      <button class="filter-btn" data-filter="not-started" onclick="applyFilter(this,'${secLevelId}')">⬜ Not Started</button>
+      <button class="filter-btn" data-filter="in-progress" onclick="applyFilter(this,'${secLevelId}')">🔄 In Progress</button>
+      <button class="filter-btn" data-filter="done" onclick="applyFilter(this,'${secLevelId}')">✅ Done</button>
+    </div>
+    <div class="topics-grid">${items}</div>`;
   }
   if(sec.type==='tools') {
     const items=sec.items.map(tool=>{
@@ -2004,6 +2199,7 @@ function renderLevelPage(level) {
   const lNum=level.num;
   const prevL=lNum>1?`l${lNum-1}`:null;
   const nextL=lNum<15?`l${lNum+1}`:null;
+  const est=level.estTime || '~2-3 weeks';
 
   const sectionsHTML=level.sections.map(sec=>`
     <div class="sec-card">
@@ -2024,7 +2220,7 @@ function renderLevelPage(level) {
         </div>
         <div class="lh-tag">
           <span class="lvl-badge" style="background:${level.color}20;color:${level.color};font-family:var(--mono);font-size:10px;letter-spacing:.08em;">LEVEL ${String(lNum).padStart(2,'0')}</span>
-          ${level.subtitle}
+          ${level.subtitle} &nbsp;·&nbsp; <span class="est-badge">⏱️ Est. Time: ${est}</span>
         </div>
         <h2 class="lh-title">${level.title}</h2>
         <p class="lh-desc">${level.desc}</p>
@@ -2038,7 +2234,7 @@ function renderLevelPage(level) {
         </div>
       </div>
       <div class="level-sections">${sectionsHTML}</div>
-      <footer>Level ${String(lNum).padStart(2,'0')} — ${level.title} · Click ⬜ to cycle topic status · All progress auto-saved</footer>
+      <footer>Level ${String(lNum).padStart(2,'0')} — ${level.title} · Click ⬜ to cycle topic status · Press ← / → to navigate levels</footer>
     </div>
   </div>`;
 }
@@ -2051,8 +2247,12 @@ function renderHome() {
   if(!grid) return;
   grid.innerHTML=LEVELS.map(level=>{
     const {total,done,pct}=getLevelStats(level);
+    const est=level.estTime || '~2 weeks';
     return `<div class="level-card" onclick="showPage('${level.id}')" style="--lc:${level.color}">
-      <div class="lc-num">LEVEL ${String(level.num).padStart(2,'0')}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="lc-num">LEVEL ${String(level.num).padStart(2,'0')}</div>
+        <span class="est-badge" style="font-size:8.5px;padding:1px 5px;">⏱️ ${est}</span>
+      </div>
       <div class="lc-title">${level.title}</div>
       <div class="lc-sub">${level.subtitle}</div>
       <div class="lc-bar"><div class="lc-fill" id="lcf-${level.id}" style="width:${pct}%"></div></div>
@@ -2060,6 +2260,497 @@ function renderHome() {
     </div>`;
   }).join('');
 }
+
+// ================================================================
+// GLOBAL SEARCH
+// ================================================================
+function buildSearchIndex() {
+  const idx = [];
+  LEVELS.forEach(level => {
+    level.sections.forEach(sec => {
+      if (sec.type === 'topics') {
+        sec.items.forEach(item => {
+          idx.push({ text: item.t, id: item.id, type: 'topic', level: level, section: sec.title, status: S.topics[item.id] || 0 });
+        });
+      } else if (sec.type === 'tools') {
+        sec.items.forEach(tool => {
+          idx.push({ text: tool.name + ' — ' + tool.desc, id: tool.id, type: 'tool', level: level, section: sec.title, status: (S.tools[tool.id]?.conf || 0) });
+        });
+      } else if (sec.type === 'resources') {
+        sec.items.forEach(res => {
+          idx.push({ text: res.name + (res.detail ? ' — ' + res.detail : ''), id: res.id, type: 'resource', level: level, section: sec.title, status: S.resources[res.id] ? 2 : 0 });
+        });
+      }
+    });
+  });
+  return idx;
+}
+
+function openSearch() {
+  const ov = document.getElementById('searchOverlay');
+  if (!ov) return;
+  ov.classList.add('s-open');
+  const inp = document.getElementById('searchInput');
+  if (inp) { inp.value = ''; inp.focus(); }
+  renderSearchResults('');
+}
+
+function closeSearch() {
+  const ov = document.getElementById('searchOverlay');
+  if (ov) ov.classList.remove('s-open');
+}
+
+function renderSearchResults(query) {
+  const container = document.getElementById('searchResults');
+  if (!container) return;
+  if (!query.trim()) {
+    container.innerHTML = '<div class="search-empty">Start typing to search across all 15 levels...</div>';
+    return;
+  }
+  const idx = buildSearchIndex();
+  const q = query.toLowerCase();
+  const matches = idx.filter(item => item.text.toLowerCase().includes(q)).slice(0, 15);
+  if (matches.length === 0) {
+    container.innerHTML = '<div class="search-empty">No results for "' + query.replace(/</g,'&lt;') + '"</div>';
+    return;
+  }
+  const icons = { topic: '📄', tool: '🔧', resource: '📚' };
+  const statusIcons = ['⬜', '🔄', '✅'];
+  container.innerHTML = matches.map((m, i) => `<div class="search-result${i===0?' sr-active':''}" onclick="goToSearchResult('${m.level.id}','${m.id}')">
+    <span class="sr-icon">${icons[m.type] || '📄'}</span>
+    <div class="sr-text">
+      <div class="sr-name">${statusIcons[m.status]} ${m.text}</div>
+      <div class="sr-ctx">Level ${String(m.level.num).padStart(2,'0')} — ${m.level.title} › ${m.section}</div>
+    </div>
+  </div>`).join('');
+}
+
+function goToSearchResult(levelId, itemId) {
+  closeSearch();
+  showPage(levelId);
+  setTimeout(() => {
+    const el = document.querySelector(`[data-tid="${itemId}"]`) || document.querySelector(`[data-id="${itemId}"]`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.style.outline = '2px solid var(--accent)';
+      el.style.outlineOffset = '4px';
+      setTimeout(() => { el.style.outline = ''; el.style.outlineOffset = ''; }, 2500);
+    }
+  }, 200);
+}
+
+// ================================================================
+// FILTER BAR FOR LEVEL PAGES
+// ================================================================
+function applyFilter(btn, levelId) {
+  const filter = btn.dataset.filter;
+  btn.closest('.filter-bar').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('fb-active'));
+  btn.classList.add('fb-active');
+  const card = btn.closest('.sec-card');
+  if (!card) return;
+  card.querySelectorAll('.topic-item-wrap').forEach(wrap => {
+    const tid = wrap.dataset.tid;
+    const st = S.topics[tid] || 0;
+    let show = true;
+    if (filter === 'not-started') show = st === 0;
+    else if (filter === 'in-progress') show = st === 1;
+    else if (filter === 'done') show = st === 2;
+    wrap.classList.toggle('filter-hidden', !show);
+  });
+}
+
+// ================================================================
+// STREAK TRACKER & HEATMAP
+// ================================================================
+function getStreakData() {
+  const log = S.studyLog || {};
+  const dates = Object.keys(log).sort();
+  if (dates.length === 0) return { current: 0, longest: 0 };
+  
+  const today = new Date().toISOString().slice(0,10);
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+  
+  let current = 0, longest = 0, streak = 0, prev = null;
+  dates.forEach(d => {
+    if (prev) {
+      const diff = Math.round((new Date(d) - new Date(prev)) / 86400000);
+      if (diff === 1) streak++;
+      else if (diff > 1) streak = 1;
+    } else {
+      streak = 1;
+    }
+    longest = Math.max(longest, streak);
+    prev = d;
+  });
+  
+  if (dates.includes(today) || dates.includes(yesterday)) {
+    current = 0;
+    let checkDate = new Date(dates.includes(today) ? today : yesterday);
+    while (true) {
+      const dateStr = checkDate.toISOString().slice(0,10);
+      if (log[dateStr]) {
+        current++;
+        checkDate.setDate(checkDate.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+  }
+  
+  return { current, longest };
+}
+
+function renderHeatmap() {
+  const grid = document.getElementById('heatmapGrid');
+  const monthsContainer = document.getElementById('heatmapMonths');
+  if (!grid) return;
+  
+  const log = S.studyLog || {};
+  const today = new Date();
+  const todayStr = today.toISOString().slice(0,10);
+  
+  // 52 weeks (364 days) ending on today's week
+  // Calculate start date (Sunday of 51 weeks ago)
+  const dayOfWeek = today.getDay(); // 0 = Sun, 1 = Mon ...
+  const endDate = new Date(today);
+  const startDate = new Date(today);
+  startDate.setDate(today.getDate() - (51 * 7 + dayOfWeek));
+  
+  const cells = [];
+  const monthCols = {}; // colIndex -> MonthName
+  
+  const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let currentMonth = -1;
+  
+  // Fill 52 columns x 7 rows
+  for (let col = 0; col < 52; col++) {
+    for (let row = 0; row < 7; row++) {
+      const d = new Date(startDate);
+      d.setDate(startDate.getDate() + (col * 7 + row));
+      const key = d.toISOString().slice(0,10);
+      const count = log[key] || 0;
+      
+      const m = d.getMonth();
+      if (m !== currentMonth && row === 0) {
+        monthCols[col] = monthNames[m];
+        currentMonth = m;
+      }
+      
+      let lvl = 0;
+      if (count >= 1) lvl = 1;
+      if (count >= 3) lvl = 2;
+      if (count >= 6) lvl = 3;
+      if (count >= 10) lvl = 4;
+      
+      const isToday = key === todayStr;
+      const formattedDate = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const label = `${formattedDate}: ${count} action(s)`;
+      
+      // CSS grid area: row 1..7, col 1..52
+      const gridPos = `grid-row:${row+1};grid-column:${col+1};`;
+      cells.push(`<div class="hm-cell${lvl?' hm-'+lvl:''}${isToday?' hm-today':''}" style="${gridPos}" title="${label}" data-date="${key}"></div>`);
+    }
+  }
+  
+  grid.innerHTML = cells.join('');
+  
+  // Render Month labels across 52 columns
+  if (monthsContainer) {
+    const monthSpans = [];
+    for (let col = 0; col < 52; col++) {
+      const label = monthCols[col] || '';
+      monthSpans.push(`<span style="grid-column:${col+1};">${label}</span>`);
+    }
+    monthsContainer.innerHTML = monthSpans.join('');
+  }
+  
+  const { current, longest } = getStreakData();
+  const sc = document.getElementById('streakCurrent');
+  const sl = document.getElementById('streakLongest');
+  if (sc) sc.textContent = current;
+  if (sl) sl.textContent = longest;
+}
+
+// ================================================================
+// WEEKLY GOAL
+// ================================================================
+function getWeekStart() {
+  const now = new Date();
+  const day = now.getDay();
+  const diff = now.getDate() - day + (day === 0 ? -6 : 1);
+  const mon = new Date(now.setDate(diff));
+  return mon.toISOString().slice(0,10);
+}
+
+function getWeeklyDoneCount() {
+  const weekStart = getWeekStart();
+  const log = S.studyLog || {};
+  let count = 0;
+  const start = new Date(weekStart);
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(start);
+    d.setDate(d.getDate() + i);
+    const key = d.toISOString().slice(0,10);
+    count += log[key] || 0;
+  }
+  return count;
+}
+
+function saveWeeklyGoal(val) {
+  if (!S.weeklyGoal) S.weeklyGoal = { target: 10, weekStart: '' };
+  S.weeklyGoal.target = Math.max(1, parseInt(val) || 10);
+  S.weeklyGoal.weekStart = getWeekStart();
+  localStorage.setItem(SK, JSON.stringify(S));
+  renderWeeklyGoal();
+}
+
+function renderWeeklyGoal() {
+  const target = (S.weeklyGoal && S.weeklyGoal.target) || 10;
+  const done = getWeeklyDoneCount();
+  const pct = Math.min(100, Math.round((done / target) * 100));
+  
+  const inp = document.getElementById('goalInput');
+  if (inp && parseInt(inp.value) !== target) inp.value = target;
+  
+  const fill = document.getElementById('goalFill');
+  if (fill) fill.style.width = pct + '%';
+  
+  const text = document.getElementById('goalText');
+  if (text) {
+    if (done >= target) {
+      text.textContent = '🎉 Goal reached! ' + done + ' / ' + target + ' actions — you crushed it this week!';
+      text.style.color = 'var(--accent2)';
+    } else {
+      text.textContent = done + ' / ' + target + ' actions completed this week';
+      text.style.color = '';
+    }
+  }
+  
+  const weekLabel = document.getElementById('goalWeekLabel');
+  if (weekLabel) {
+    const ws = getWeekStart();
+    const end = new Date(ws);
+    end.setDate(end.getDate() + 6);
+    weekLabel.textContent = 'Week of ' + ws.slice(5) + ' → ' + end.toISOString().slice(5,10);
+  }
+}
+
+// ================================================================
+// AUTO-BACKUP
+// ================================================================
+function autoBackupCheck() {
+  const now = Date.now();
+  const last = S.lastBackup || 0;
+  const oneDay = 24 * 60 * 60 * 1000;
+  
+  if (now - last >= oneDay) {
+    try {
+      localStorage.setItem('ai-tracker-backup', JSON.stringify(S));
+    } catch(e) {}
+    S.lastBackup = now;
+    localStorage.setItem(SK, JSON.stringify(S));
+  }
+}
+
+function updateBackupIndicator() {
+  const el = document.getElementById('backupIndicator');
+  if (!el) return;
+  const last = S.lastBackup;
+  if (!last) {
+    el.innerHTML = '<span class="backup-dot bd-warn"></span>Auto-backup: ready';
+    return;
+  }
+  const ago = Date.now() - last;
+  const hours = Math.floor(ago / 3600000);
+  const mins = Math.floor(ago / 60000);
+  let timeStr = '';
+  if (hours >= 24) timeStr = Math.floor(hours/24) + 'd ago';
+  else if (hours > 0) timeStr = hours + 'h ago';
+  else timeStr = mins + 'm ago';
+  const isOk = ago < 86400000 * 2;
+  el.innerHTML = `<span class="backup-dot ${isOk?'bd-ok':'bd-warn'}"></span>Backup: ${timeStr}`;
+}
+
+// ================================================================
+// PORTFOLIO PROJECTS TRACKER
+// ================================================================
+const PORTFOLIO_PROJECTS = [
+  { id: 'proj-rag', name: '1. Production RAG & Vector Search Engine', desc: 'Hybrid search (Dense + Sparse/BM25), reranking with Cross-Encoder, chunking strategies, metadata filtering, and hallucination guardrails.', tags: ['Python', 'Pinecone/Qdrant', 'LangChain/LlamaIndex', 'FastAPI'] },
+  { id: 'proj-finetune', name: '2. Fine-Tuned Domain Specialist LLM', desc: 'Supervised Fine-Tuning (SFT) + QLoRA / PEFT on Llama-3/Mistral, dataset curation, preference alignment (DPO/RLHF), and GGUF quantization.', tags: ['PyTorch', 'HuggingFace PEFT', 'TRL', 'vLLM'] },
+  { id: 'proj-agent', name: '3. Autonomous Multi-Tool AI Agent', desc: 'ReAct agent with custom tools (SQL execution, Web browsing, Code interpreter), stateful memory, human-in-the-loop approvals, and fallback strategies.', tags: ['LangGraph/AutoGen', 'Python', 'Docker', 'PostgreSQL'] },
+  { id: 'proj-eval', name: '4. Real-Time LLM Observability & Evaluation Platform', desc: 'Automated evaluation pipeline (Ragas/TruLens), latency & token cost tracking, prompt tracing, and drift detection dashboard.', tags: ['Arize Phoenix', 'LangSmith', 'OpenTelemetry', 'Streamlit'] },
+  { id: 'proj-enterprise', name: '5. Full-Stack Enterprise AI Microservice', desc: 'Containerized API service with streaming SSE response, Redis caching, rate-limiting, Prometheus metrics, and Kubernetes deployment.', tags: ['FastAPI', 'Redis', 'Docker', 'Kubernetes', 'Prometheus'] }
+];
+
+function renderProjectsPage() {
+  const el = document.getElementById('pg-projects');
+  if (!el) return;
+  if (!S.projects) S.projects = {};
+
+  const cards = PORTFOLIO_PROJECTS.map(p => {
+    const pData = S.projects[p.id] || { status: 0, repo: '', demo: '', notes: '' };
+    const st = pData.status || 0;
+    const stLabels = ['⬜ Not Started', '🔄 Building', '✅ Built & Deployed'];
+    const stColors = ['var(--ink-faint)', 'var(--accent)', 'var(--accent2)'];
+    
+    return `<div class="project-card">
+      <div class="project-title-row">
+        <div class="project-name">${p.name}</div>
+        <button onclick="cycleProjectStatus('${p.id}')" class="conf-btn" style="color:${stColors[st]};border-color:${stColors[st]}40;background:${stColors[st]}15;">${stLabels[st]}</button>
+      </div>
+      <p style="font-size:13px;color:var(--ink-soft);margin-bottom:10px;">${p.desc}</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+        ${p.tags.map(t => `<span class="project-tag">${t}</span>`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;">
+        <div>
+          <label style="font-size:10px;font-family:var(--mono);color:var(--ink-faint);">GITHUB REPO URL</label>
+          <input type="text" class="proj-inp" placeholder="https://github.com/..." value="${pData.repo || ''}" oninput="saveProjectLink('${p.id}', 'repo', this.value)">
+        </div>
+        <div>
+          <label style="font-size:10px;font-family:var(--mono);color:var(--ink-faint);">LIVE DEMO / ARCHITECTURE DOC URL</label>
+          <input type="text" class="proj-inp" placeholder="https://..." value="${pData.demo || ''}" oninput="saveProjectLink('${p.id}', 'demo', this.value)">
+        </div>
+      </div>
+      <div>
+        <label style="font-size:10px;font-family:var(--mono);color:var(--ink-faint);">ARCHITECTURE NOTES &amp; HIGHLIGHTS</label>
+        <textarea class="topic-notes-area" placeholder="Write tech stack decisions, benchmarks, or interview talking points..." oninput="saveProjectNote('${p.id}', this.value)" style="min-height:50px;">${(pData.notes || '').replace(/</g,'&lt;')}</textarea>
+      </div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `<div class="wrap">
+    <div class="level-header" style="--lh-color:#1E7A5F;padding-bottom:20px;margin-bottom:24px;">
+      <div class="lh-breadcrumb">
+        <button class="back-btn" onclick="showPage('home')">← All Levels</button>
+        <span class="bc-sep">/</span>
+        <span class="bc-cur">Portfolio Projects</span>
+      </div>
+      <div class="lh-tag">
+        <span class="lvl-badge" style="background:#1E7A5F22;color:#1E7A5F;font-family:var(--mono);font-size:10px;letter-spacing:.08em;">SHOWCASE</span>
+      </div>
+      <h2 class="lh-title">📂 Production AI Portfolio Projects</h2>
+      <p class="lh-desc">Build these 5 end-to-end projects to demonstrate production-grade AI engineering capability in interviews. Add your GitHub repos and live demo links below.</p>
+    </div>
+    ${cards}
+    <footer>Portfolio Projects Tracker &middot; Saved locally in your browser</footer>
+  </div>`;
+}
+
+function cycleProjectStatus(id) {
+  if (!S.projects) S.projects = {};
+  if (!S.projects[id]) S.projects[id] = { status: 0, repo: '', demo: '', notes: '' };
+  S.projects[id].status = (S.projects[id].status + 1) % 3;
+  recordUserAction();
+  renderProjectsPage();
+}
+
+function saveProjectLink(id, key, val) {
+  if (!S.projects) S.projects = {};
+  if (!S.projects[id]) S.projects[id] = { status: 0, repo: '', demo: '', notes: '' };
+  S.projects[id][key] = val;
+  saveState();
+}
+
+function saveProjectNote(id, val) {
+  if (!S.projects) S.projects = {};
+  if (!S.projects[id]) S.projects[id] = { status: 0, repo: '', demo: '', notes: '' };
+  S.projects[id].notes = val;
+  saveState();
+}
+
+// ================================================================
+// PRINT PROGRESS REPORT
+// ================================================================
+function openReport() {
+  const modal = document.getElementById('reportDialog');
+  const container = document.getElementById('reportContent');
+  if (!modal || !container) return;
+
+  let totalItems = 0, completedItems = 0;
+  const levelRows = LEVELS.map(l => {
+    const s = getLevelStats(l);
+    totalItems += s.total;
+    completedItems += s.done;
+    const color = s.pct === 100 ? '#27AE60' : s.pct > 0 ? '#E0611C' : 'var(--ink-faint)';
+    return `<tr style="border-bottom:1px solid var(--paper2);">
+      <td style="padding:6px 8px;font-family:var(--mono);font-size:11px;">Level ${String(l.num).padStart(2,'0')}</td>
+      <td style="padding:6px 8px;font-weight:600;font-size:12px;">${l.title}</td>
+      <td style="padding:6px 8px;font-family:var(--mono);font-size:11px;text-align:right;">${s.done} / ${s.total}</td>
+      <td style="padding:6px 8px;font-family:var(--mono);font-size:11px;text-align:right;font-weight:700;color:${color};">${s.pct}%</td>
+    </tr>`;
+  }).join('');
+
+  const overallPct = totalItems ? Math.round((completedItems / totalItems) * 100) : 0;
+
+  container.innerHTML = `
+    <div style="background:var(--paper);padding:14px;border-radius:6px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div style="font-family:var(--display);font-weight:700;font-size:18px;">AI Readiness Score</div>
+        <div style="font-size:12px;color:var(--ink-soft);margin-top:2px;">${completedItems} of ${totalItems} total curriculum items complete</div>
+      </div>
+      <div style="font-family:var(--display);font-weight:700;font-size:32px;color:var(--accent2);">${overallPct}%</div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:12px;">
+      <thead>
+        <tr style="border-bottom:2px solid var(--line);text-align:left;font-family:var(--mono);font-size:10px;color:var(--ink-faint);">
+          <th style="padding:6px 8px;">LEVEL</th>
+          <th style="padding:6px 8px;">CURRICULUM MODULE</th>
+          <th style="padding:6px 8px;text-align:right;">ITEMS</th>
+          <th style="padding:6px 8px;text-align:right;">STATUS</th>
+        </tr>
+      </thead>
+      <tbody>${levelRows}</tbody>
+    </table>`;
+
+  modal.classList.add('dl-open');
+}
+
+function closeReport() {
+  const modal = document.getElementById('reportDialog');
+  if (modal) modal.classList.remove('dl-open');
+}
+
+// ================================================================
+// KEYBOARD SHORTCUTS
+// ================================================================
+document.addEventListener('keydown', function(e) {
+  const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+  if (activeTag === 'input' || activeTag === 'textarea') return;
+
+  // D: Toggle dark mode
+  if (e.key === 'd' || e.key === 'D') {
+    toggleDarkMode();
+    return;
+  }
+
+  // Left / Right arrows to navigate levels
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    const curActive = document.querySelector('.page.pg-active');
+    if (!curActive) return;
+    const curId = curActive.id.replace('pg-', '');
+    if (curId.startsWith('l')) {
+      const num = parseInt(curId.replace('l', ''));
+      if (!isNaN(num)) {
+        if (e.key === 'ArrowLeft' && num > 1) showPage('l' + (num - 1));
+        if (e.key === 'ArrowRight' && num < 15) showPage('l' + (num + 1));
+      }
+    }
+  }
+
+  // Ctrl+K or Cmd+K: Open search
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    e.preventDefault();
+    openSearch();
+    return;
+  }
+  // ESC: Close open modals
+  if (e.key === 'Escape') {
+    closeSearch();
+    closeImport();
+    closeReport();
+  }
+});
 
 // ================================================================
 // INIT
@@ -2071,6 +2762,14 @@ function init() {
   LEVELS.forEach(l=>renderLevelPage(l));
   renderFocusWidget();
   updateAll();
+  renderHeatmap();
+  renderWeeklyGoal();
+  updateBackupIndicator();
+  autoBackupCheck();
+  const si = document.getElementById('searchInput');
+  if (si) si.addEventListener('input', function() { renderSearchResults(this.value); });
+  const so = document.getElementById('searchOverlay');
+  if (so) so.addEventListener('click', function(e) { if (e.target === so) closeSearch(); });
 }
 
 document.addEventListener('DOMContentLoaded', init);
